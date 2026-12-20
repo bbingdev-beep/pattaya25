@@ -188,6 +188,30 @@ export default async function VenueDetailPage({
               </p>
               <p className="mt-4 text-xs text-zinc-500">{venue.address}</p>
 
+              {/* Real Venue Photo Gallery if present */}
+              {venue.gallery_urls && venue.gallery_urls.length > 0 && (
+                <div className="mt-6 border-t border-zinc-100 pt-6">
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    {venue.gallery_urls.map((imgUrl, idx) => (
+                      <a
+                        key={idx}
+                        href={imgUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={imgUrl}
+                          alt={`${name} photo ${idx + 1}`}
+                          className="aspect-[4/3] h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* Signature Highlights if present (especially useful for direct_promo venues) */}
               {highlights.length > 0 && (
                 <div className="mt-6 border-t border-zinc-100 pt-6">
