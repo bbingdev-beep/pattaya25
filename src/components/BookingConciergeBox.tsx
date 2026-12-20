@@ -147,7 +147,11 @@ export function BookingConciergeBox({
         <div className="grid grid-cols-3 gap-2">
           {venue.line_id && (
             <a
-              href={`https://line.me/ti/p/~${venue.line_id.replace(/^@/, "")}`}
+              href={
+                venue.line_id.startsWith("http")
+                  ? venue.line_id
+                  : `https://line.me/ti/p/~${venue.line_id.replace(/^@/, "")}`
+              }
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackClick("line")}

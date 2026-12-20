@@ -183,7 +183,7 @@ export default async function VenueDetailPage({
                 </div>
               </div>
 
-              <p className="mt-6 text-base leading-8 text-zinc-700">
+              <p className="mt-6 whitespace-pre-line text-base leading-8 text-zinc-700">
                 {description}
               </p>
               <p className="mt-4 text-xs text-zinc-500">{venue.address}</p>
