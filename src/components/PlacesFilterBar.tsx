@@ -49,6 +49,7 @@ export function PlacesFilterBar({
 
   const updateFilter = (key: string, value: string | null) => {
     const params = new URLSearchParams(searchParams.toString());
+    params.delete("page");
     if (!value || value === "all" || value === "false") {
       params.delete(key);
     } else {

@@ -79,6 +79,69 @@ export async function getPublishedVenues(
   return (data ?? []) as Venue[];
 }
 
+export async function getPublishedVenuesPage(
+  locale: Locale,
+  filters?: {
+    area?: string;
+    category?: string;
+    time?: string;
+    partnerOnly?: boolean;
+  },
+  page = 1,
+  pageSize = 12
+): Promise<{
+  venues: Venue[];
+  totalCount: number;
+  page: number;
+  totalPages: number;
+}> {
+  const safePage = Number.isFinite(page) && page >= 1 ? Math.floor(page) : 1;
+  const from = (safePage - 1) * pageSize;
+  const to = from + pageSize - 1;
+
+  let query = supabase
+    .from("venues")
+    .select("*", { count: "exact" })
+    .eq("status", "published")
+    .contains("visible_locales", [locale])
+    .order("is_featured", { ascending: false })
+    .order("rating", { ascending: false })
+    .order("created_at", { ascending: false })
+    .range(from, to);
+
+  if (filters?.area && filters.area !== "all") {
+    query = query.eq("area", filters.area);
+  }
+  if (filters?.category && filters.category !== "all") {
+    query = query.eq("category", filters.category);
+  }
+  if (filters?.time && filters.time !== "all") {
+    if (filters.time === "day") {
+      query = query.in("time_of_day", ["day", "both"]);
+    } else if (filters.time === "night") {
+      query = query.in("time_of_day", ["night", "both"]);
+    }
+  }
+  if (filters?.partnerOnly) {
+    query = query.eq("is_partner", true);
+  }
+
+  const { data, count, error } = await query;
+  if (error) {
+    console.error("Failed to fetch paginated venues:", error.message);
+    return { venues: [], totalCount: 0, page: 1, totalPages: 1 };
+  }
+
+  const totalCount = count ?? 0;
+  const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+  return {
+    venues: (data ?? []) as Venue[],
+    totalCount,
+    page: Math.min(safePage, totalPages),
+    totalPages,
+  };
+}
+
 export async function getVenueBySlug(
   slug: string,
   locale: Locale
