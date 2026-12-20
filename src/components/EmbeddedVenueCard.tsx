@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Clock, MapPin, Sparkles, Star } from "lucide-react";
+import { ArrowUpRight, Clock, MapPin, Sparkles } from "lucide-react";
 import {
   DICTIONARIES,
   pickLocalized,
@@ -29,10 +29,6 @@ export function EmbeddedVenueCard({
         <span className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-[#d94e34]">
           <Sparkles className="h-3.5 w-3.5" />
           {dict.venue.editorPickInArticle}
-        </span>
-        <span className="inline-flex items-center gap-1 font-bold text-zinc-800">
-          <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-          {Number(venue.rating).toFixed(1)}
         </span>
       </div>
 

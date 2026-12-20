@@ -6,7 +6,6 @@ import {
   Clock,
   ExternalLink,
   MapPin,
-  Star,
   Tag,
 } from "lucide-react";
 import {
@@ -114,10 +113,6 @@ export default async function VenueDetailPage({
                 alt={name}
                 className="h-full w-full object-cover"
               />
-              <div className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-lg bg-white/95 px-3 py-1.5 text-sm font-bold text-zinc-900 shadow-xs">
-                <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-                {Number(venue.rating).toFixed(1)}
-              </div>
             </div>
 
             <div className="p-6 sm:p-8">

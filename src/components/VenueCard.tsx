@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, MapPin, Sparkles, Star } from "lucide-react";
+import { Clock, MapPin, Sparkles } from "lucide-react";
 import { DICTIONARIES, pickLocalized, type Locale } from "@/lib/i18n";
 import { VENUE_MODE_COPY } from "@/lib/venue-ui-copy";
 import type { Venue } from "@/lib/types";
@@ -46,12 +46,6 @@ export function VenueCard({
               {modeCopy.directPromoBadge}
             </span>
           )}
-        </div>
-
-        {/* Rating pill */}
-        <div className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-white/95 px-2 py-1 text-xs font-bold text-zinc-900 shadow-xs">
-          <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-          {Number(venue.rating).toFixed(1)}
         </div>
       </div>
 
