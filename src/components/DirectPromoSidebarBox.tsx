@@ -38,7 +38,7 @@ export function DirectPromoSidebarBox({
   };
 
   return (
-    <div className="sticky top-24 space-y-5 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+    <div className="space-y-5 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm sm:p-6 lg:sticky lg:top-24">
       <div>
         <span className="inline-flex items-center rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-700">
           {copy.directPromoBadge}

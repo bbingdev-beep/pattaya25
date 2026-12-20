@@ -40,7 +40,7 @@ export function VenuePhotoGallery({
   const currentPhoto = photos[activeIndex] ?? coverImageUrl;
 
   return (
-    <div>
+    <div className="w-full min-w-0">
       {/* Main Interactive Hero Photo */}
       <div className="group relative aspect-[16/10] w-full overflow-hidden bg-zinc-100">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -94,7 +94,7 @@ export function VenuePhotoGallery({
 
       {/* Integrated Thumbnail Strip */}
       {photos.length > 1 && (
-        <div className="flex gap-2 overflow-x-auto border-b border-zinc-100 bg-[#faf9f6] p-3">
+        <div className="flex w-full max-w-full gap-2 overflow-x-auto border-b border-zinc-100 bg-[#faf9f6] p-3">
           {photos.map((url, idx) => {
             const isSelected = idx === activeIndex;
             return (
@@ -102,7 +102,7 @@ export function VenuePhotoGallery({
                 key={url + idx}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg transition-all ${
+                className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-lg transition-all sm:h-16 sm:w-24 ${
                   isSelected
                     ? "ring-2 ring-[#d94e34] ring-offset-2 ring-offset-[#faf9f6]"
                     : "opacity-70 hover:opacity-100"

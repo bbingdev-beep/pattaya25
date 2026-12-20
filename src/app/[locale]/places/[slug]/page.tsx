@@ -103,9 +103,9 @@ export default async function VenueDetailPage({
         {dict.nav.places}
       </Link>
 
-      <div className="grid gap-10 lg:grid-cols-12">
+      <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
         {/* Left: Original Wide Editorial Venue Layout */}
-        <div className="space-y-8 lg:col-span-7 xl:col-span-8">
+        <div className="min-w-0 space-y-8 lg:col-span-7 xl:col-span-8">
           <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
             <VenuePhotoGallery
               coverImageUrl={venue.cover_image_url}
@@ -124,10 +124,10 @@ export default async function VenueDetailPage({
                 </span>
               </div>
 
-              <h1 className="mt-2 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
+              <h1 className="mt-2 break-words text-2xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
                 {name}
               </h1>
-              <p className="mt-2 text-base font-medium text-zinc-600">
+              <p className="mt-2 break-words text-sm font-medium text-zinc-600 sm:text-base">
                 {tagline}
               </p>
 
@@ -182,10 +182,10 @@ export default async function VenueDetailPage({
                 </div>
               </div>
 
-              <p className="mt-6 whitespace-pre-line text-base leading-8 text-zinc-700">
+              <p className="mt-6 whitespace-pre-line break-words text-sm leading-7 text-zinc-700 sm:text-base sm:leading-8">
                 {description}
               </p>
-              <p className="mt-4 text-xs text-zinc-500">{venue.address}</p>
+              <p className="mt-4 break-words text-xs text-zinc-500">{venue.address}</p>
 
               {/* Signature Highlights if present (especially useful for direct_promo venues) */}
               {highlights.length > 0 && (
@@ -246,7 +246,7 @@ export default async function VenueDetailPage({
         </div>
 
         {/* Right: Clean Business-Mode Switch (Concierge vs Direct Promo) */}
-        <div className="lg:col-span-5 xl:col-span-4">
+        <div className="min-w-0 lg:col-span-5 xl:col-span-4">
           {isDirectPromo ? (
             <DirectPromoSidebarBox venue={venue} locale={loc} />
           ) : (
