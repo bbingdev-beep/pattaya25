@@ -54,14 +54,14 @@ export function Navbar({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-200/80 bg-[#faf9f6]/90 backdrop-blur-md">
+    <header className="site-header sticky top-0 z-50 border-b border-zinc-200/80 bg-[#faf9f6]/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Editorial Brand Wordmark */}
         <Link href={`/${locale}`} className="flex items-baseline gap-0.5">
-          <span className="text-2xl font-bold tracking-tight text-zinc-900">
+          <span className="brand-main text-2xl font-bold tracking-tight text-zinc-900">
             pattaya
           </span>
-          <span className="text-2xl font-bold tracking-tight text-[#d94e34]">
+          <span className="brand-accent text-2xl font-bold tracking-tight text-[#d94e34]">
             25
           </span>
         </Link>
@@ -76,8 +76,8 @@ export function Navbar({ locale }: { locale: Locale }) {
                 href={item.href}
                 className={`text-sm font-medium transition-colors ${
                   active
-                    ? "text-zinc-900 underline decoration-[#d94e34] decoration-2 underline-offset-8"
-                    : "text-zinc-600 hover:text-zinc-900"
+                    ? "nav-link-active text-zinc-900 underline decoration-[#d94e34] decoration-2 underline-offset-8"
+                    : "nav-link text-zinc-600 hover:text-zinc-900"
                 }`}
               >
                 {item.label}
@@ -86,7 +86,7 @@ export function Navbar({ locale }: { locale: Locale }) {
           })}
         </nav>
 
-        {/* Right Controls: Globe Language Dropdown + CTA */}
+        {/* Right Controls: Globe Language Dropdown */}
         <div className="flex items-center gap-2.5">
           {/* Compact Globe + Current Language Dropdown */}
           <div ref={dropdownRef} className="relative">
@@ -95,7 +95,7 @@ export function Navbar({ locale }: { locale: Locale }) {
               onClick={() => setLangOpen((prev) => !prev)}
               aria-expanded={langOpen}
               aria-haspopup="listbox"
-              className={`inline-flex items-center gap-1.5 rounded-full border bg-white px-3.5 py-1.5 text-xs font-bold transition ${
+              className={`lang-trigger inline-flex items-center gap-1.5 rounded-full border bg-white px-3.5 py-1.5 text-xs font-bold transition ${
                 langOpen
                   ? "border-[#d94e34] text-[#d94e34]"
                   : "border-zinc-300 text-zinc-800 hover:border-zinc-900"
@@ -108,7 +108,7 @@ export function Navbar({ locale }: { locale: Locale }) {
             {langOpen && (
               <div
                 role="listbox"
-                className="absolute right-0 mt-2 w-40 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white py-2 shadow-xl"
+                className="lang-menu absolute right-0 mt-2 w-40 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white py-2 shadow-xl"
               >
                 {LOCALES.map((loc) => {
                   const isActive = loc === locale;
@@ -131,18 +131,11 @@ export function Navbar({ locale }: { locale: Locale }) {
             )}
           </div>
 
-          <Link
-            href={`/${locale}/places?partner=true`}
-            className="btn-coral hidden items-center rounded-full px-4 py-2 text-xs font-semibold md:inline-flex"
-          >
-            {dict.nav.bookNow}
-          </Link>
-
           {/* Mobile menu button */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded-lg border border-zinc-200 bg-white p-2 text-zinc-700 md:hidden"
+            className="lang-trigger inline-flex items-center justify-center rounded-lg border border-zinc-200 bg-white p-2 text-zinc-700 md:hidden"
             aria-label="Toggle Menu"
           >
             {mobileOpen ? (

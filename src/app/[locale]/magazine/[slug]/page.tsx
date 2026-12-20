@@ -90,6 +90,7 @@ export default async function MagazineArticlePage({
 
   return (
     <article
+      data-nightlife-page={isNightlife ? "true" : undefined}
       className={`pb-20 ${
         isNightlife
           ? "min-h-screen bg-[#0b0a09] text-[#f5efe6] [background-image:radial-gradient(circle_at_12%_0%,rgba(180,35,58,0.16),transparent_42%),radial-gradient(circle_at_88%_10%,rgba(212,162,83,0.12),transparent_44%)]"

@@ -56,3 +56,68 @@
   background-color: #27272a;
   transform: translateY(-1px);
 }
+
+/* Automatic Velvet Noir header & footer when viewing nightlife magazine articles */
+body:has([data-nightlife-page="true"]) {
+  background-color: #0b0a09;
+  color: #f5efe6;
+}
+
+body:has([data-nightlife-page="true"]) .site-header {
+  background-color: rgba(11, 10, 9, 0.92);
+  border-color: rgba(212, 162, 83, 0.2);
+}
+
+body:has([data-nightlife-page="true"]) .site-header .brand-main,
+body:has([data-nightlife-page="true"]) .site-footer .brand-main {
+  color: #f5efe6;
+}
+
+body:has([data-nightlife-page="true"]) .site-header .brand-accent,
+body:has([data-nightlife-page="true"]) .site-footer .brand-accent {
+  color: #e5b96e;
+}
+
+body:has([data-nightlife-page="true"]) .site-header .nav-link {
+  color: #b8aea0;
+}
+
+body:has([data-nightlife-page="true"]) .site-header .nav-link:hover,
+body:has([data-nightlife-page="true"]) .site-header .nav-link-active {
+  color: #f5efe6;
+  text-decoration-color: #d4a253;
+}
+
+body:has([data-nightlife-page="true"]) .site-header .lang-trigger {
+  background-color: #161310;
+  border-color: rgba(212, 162, 83, 0.35);
+  color: #f5efe6;
+}
+
+body:has([data-nightlife-page="true"]) .site-header .lang-menu {
+  background-color: #161310;
+  border-color: rgba(212, 162, 83, 0.3);
+}
+
+body:has([data-nightlife-page="true"]) .site-header .lang-menu a {
+  color: #e5ddd2;
+}
+
+body:has([data-nightlife-page="true"]) .site-header .lang-menu a:hover {
+  background-color: rgba(212, 162, 83, 0.12);
+}
+
+body:has([data-nightlife-page="true"]) .site-footer {
+  margin-top: 0;
+  background-color: #0e0c0a;
+  border-color: rgba(212, 162, 83, 0.2);
+}
+
+body:has([data-nightlife-page="true"]) .site-footer .footer-muted,
+body:has([data-nightlife-page="true"]) .site-footer .footer-links {
+  color: #9e9487;
+}
+
+body:has([data-nightlife-page="true"]) .site-footer .footer-links a:hover {
+  color: #e5b96e;
+}
