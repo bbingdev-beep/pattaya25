@@ -47,7 +47,7 @@ export function Navbar({ locale }: { locale: Locale }) {
     { href: `/${locale}`, label: dict.nav.magazine },
     { href: `/${locale}/places`, label: dict.nav.places },
     {
-      href: `/${locale}/magazine/after-midnight-pattaya-neon-route`,
+      href: `/${locale}/places?time=night`,
       label: dict.nav.tonight,
     },
     { href: `/${locale}/partner`, label: dict.nav.partner },
