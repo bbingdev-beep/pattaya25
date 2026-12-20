@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { Clock, MapPin, Sparkles } from "lucide-react";
+import { Clock, MapPin } from "lucide-react";
 import { DICTIONARIES, pickLocalized, type Locale } from "@/lib/i18n";
-import { VENUE_MODE_COPY } from "@/lib/venue-ui-copy";
 import type { Venue } from "@/lib/types";
 
 export function VenueCard({
@@ -12,11 +11,9 @@ export function VenueCard({
   locale: Locale;
 }) {
   const dict = DICTIONARIES[locale];
-  const modeCopy = VENUE_MODE_COPY[locale];
   const name = pickLocalized(venue.name, locale);
   const tagline = pickLocalized(venue.tagline, locale);
   const promo = pickLocalized(venue.promo_badge, locale);
-  const isConcierge = venue.booking_mode !== "direct_promo";
 
   return (
     <Link
@@ -31,21 +28,11 @@ export function VenueCard({
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
 
-        {/* Top Badges */}
+        {/* Top Badge */}
         <div className="absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
           <span className="rounded-md bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-zinc-800 shadow-xs">
             {dict.categories[venue.category] ?? venue.category}
           </span>
-          {isConcierge ? (
-            <span className="inline-flex items-center gap-1 rounded-md bg-[#d94e34] px-2.5 py-1 text-[11px] font-semibold text-white shadow-xs">
-              <Sparkles className="h-3 w-3" />
-              {modeCopy.conciergeBadge}
-            </span>
-          ) : (
-            <span className="rounded-md bg-zinc-900/85 px-2.5 py-1 text-[11px] font-semibold text-white shadow-xs">
-              {modeCopy.directPromoBadge}
-            </span>
-          )}
         </div>
       </div>
 
