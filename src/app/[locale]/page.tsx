@@ -53,7 +53,10 @@ export default async function HomePage({
   ]);
 
   const featuredArticle = articles.find((a) => a.is_featured) ?? articles[0];
-  const otherArticles = articles.filter((a) => a.id !== featuredArticle?.id);
+  const otherArticles = articles
+    .filter((a) => a.id !== featuredArticle?.id)
+    .slice(0, 4);
+  const homeVenues = venues.slice(0, 9);
 
   return (
     <div>
@@ -209,7 +212,7 @@ export default async function HomePage({
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {venues.map((venue) => (
+          {homeVenues.map((venue) => (
             <VenueCard key={venue.id} venue={venue} locale={loc} />
           ))}
         </div>

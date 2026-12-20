@@ -14,6 +14,7 @@ import {
   Pencil,
   Plus,
   RefreshCw,
+  Star,
   Trash2,
 } from "lucide-react";
 import type { Session } from "@supabase/supabase-js";
@@ -87,6 +88,7 @@ export function AdminDashboard() {
   const [editingVenue, setEditingVenue] = useState<AdminVenueRow | null | undefined>(
     undefined
   );
+  const [venueFeaturedOnly, setVenueFeaturedOnly] = useState(false);
   const [editingArticle, setEditingArticle] = useState<
     AdminArticleRow | null | undefined
   >(undefined);
@@ -189,6 +191,22 @@ export function AdminDashboard() {
     setPartners((prev) =>
       prev.map((p) => (p.id === id ? { ...p, status } : p))
     );
+  };
+
+  const toggleVenueFeatured = async (v: AdminVenueRow) => {
+    const next = !v.is_featured;
+    const supabase = getSupabaseBrowserClient();
+    const { error } = await supabase
+      .from("venues")
+      .update({ is_featured: next })
+      .eq("id", v.id);
+    if (!error) {
+      setVenues((prev) =>
+        prev.map((item) =>
+          item.id === v.id ? { ...item, is_featured: next } : item
+        )
+      );
+    }
   };
 
   const deleteVenue = async (id: string) => {
@@ -690,10 +708,27 @@ export function AdminDashboard() {
           {/* VENUES TAB */}
           {tab === "venues" && (
             <div className="rounded-2xl border border-zinc-200 bg-white p-6">
-              <div className="mb-5 flex items-center justify-between">
-                <h2 className="text-lg font-bold text-zinc-900">
-                  등록 업체 목록 ({venues.length})
-                </h2>
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  <h2 className="text-lg font-bold text-zinc-900">
+                    등록 업체 목록 ({venues.length})
+                  </h2>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#fdf2f0] px-3 py-1 text-xs font-bold text-[#c03e26]">
+                    <Star className="h-3.5 w-3.5 fill-current" />
+                    메인 노출 선택: {venues.filter((v) => v.is_featured).length} / 9개
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setVenueFeaturedOnly((p) => !p)}
+                    className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                      venueFeaturedOnly
+                        ? "border-zinc-900 bg-zinc-900 text-white"
+                        : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400"
+                    }`}
+                  >
+                    {venueFeaturedOnly ? "메인 노출만 보는 중" : "메인 노출만 보기"}
+                  </button>
+                </div>
                 <button
                   type="button"
                   onClick={() => setEditingVenue(null)}
@@ -704,7 +739,10 @@ export function AdminDashboard() {
               </div>
 
               <div className="space-y-3">
-                {venues.map((v) => (
+                {(venueFeaturedOnly
+                  ? venues.filter((v) => v.is_featured)
+                  : venues
+                ).map((v) => (
                   <div
                     key={v.id}
                     className="flex flex-col justify-between gap-4 rounded-xl border border-zinc-200 bg-[#faf9f6] p-4 sm:flex-row sm:items-center"
@@ -751,7 +789,23 @@ export function AdminDashboard() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => void toggleVenueFeatured(v)}
+                        className={`inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+                          v.is_featured
+                            ? "border-[#d94e34] bg-[#fdf2f0] text-[#c03e26]"
+                            : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400"
+                        }`}
+                      >
+                        <Star
+                          className={`h-3.5 w-3.5 ${
+                            v.is_featured ? "fill-current" : ""
+                          }`}
+                        />
+                        {v.is_featured ? "메인 노출 중" : "메인 노출"}
+                      </button>
                       <button
                         type="button"
                         onClick={() => setEditingVenue(v)}
