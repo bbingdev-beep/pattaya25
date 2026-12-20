@@ -18,6 +18,7 @@ const CATEGORY_KEYS = [
   "all",
   "rooftop",
   "nightlife",
+  "ktv",
   "restaurant",
   "spa",
   "beach-club",

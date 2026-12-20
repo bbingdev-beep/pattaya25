@@ -104,6 +104,7 @@ export default async function HomePage({
                     "activity",
                     "rooftop",
                     "nightlife",
+                    "ktv",
                   ] as const
                 ).map((cat) => (
                   <Link

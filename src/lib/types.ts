@@ -21,6 +21,7 @@ export interface Venue {
   visible_locales: Locale[];
   category:
     | "nightlife"
+    | "ktv"
     | "rooftop"
     | "restaurant"
     | "spa"

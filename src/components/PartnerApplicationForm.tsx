@@ -8,6 +8,7 @@ import { supabase } from "@/lib/supabase";
 const CATEGORY_OPTIONS = [
   "rooftop",
   "nightlife",
+  "ktv",
   "restaurant",
   "spa",
   "beach-club",

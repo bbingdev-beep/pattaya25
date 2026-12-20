@@ -199,6 +199,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     categories: {
       nightlife: "Nightclub & Bar",
+      ktv: "KTV & Karaoke",
       rooftop: "Rooftop Lounge",
       restaurant: "Seafood & Dining",
       spa: "Spa & Wellness",
@@ -345,6 +346,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     categories: {
       nightlife: "클럽 & 바",
+      ktv: "KTV · 가라오케",
       rooftop: "루프탑 라운지",
       restaurant: "시푸드 & 맛집",
       spa: "스파 & 마사지",
@@ -491,6 +493,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     categories: {
       nightlife: "คลับและบาร์",
+      ktv: "KTV & คาราโอเกะ",
       rooftop: "รูฟท็อปเลาจน์",
       restaurant: "ซีฟู้ดและอาหาร",
       spa: "สปาและนวด",
@@ -636,6 +639,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     categories: {
       nightlife: "クラブ＆バー",
+      ktv: "KTV・カラオケ",
       rooftop: "ルーフトップラウンジ",
       restaurant: "シーフード＆グルメ",
       spa: "スパ＆マッサージ",
@@ -781,6 +785,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     categories: {
       nightlife: "夜店与酒吧",
+      ktv: "KTV · 歌厅",
       rooftop: "高空露台吧",
       restaurant: "海鲜与美食",
       spa: "水疗与按摩",
