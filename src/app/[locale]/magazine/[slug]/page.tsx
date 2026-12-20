@@ -92,7 +92,7 @@ export default async function MagazineArticlePage({
     <article
       className={`pb-20 ${
         isNightlife
-          ? "min-h-screen bg-[#07080f] text-zinc-100 [background-image:radial-gradient(circle_at_15%_0%,rgba(255,46,147,0.16),transparent_40%),radial-gradient(circle_at_85%_12%,rgba(0,240,255,0.12),transparent_42%)]"
+          ? "min-h-screen bg-[#0b0a09] text-[#f5efe6] [background-image:radial-gradient(circle_at_12%_0%,rgba(180,35,58,0.16),transparent_42%),radial-gradient(circle_at_88%_10%,rgba(212,162,83,0.12),transparent_44%)]"
           : ""
       }`}
     >
@@ -105,7 +105,7 @@ export default async function MagazineArticlePage({
       <header
         className={
           isNightlife
-            ? "border-b border-white/10 bg-[#0b0d17]/75 backdrop-blur-md"
+            ? "border-b border-[#d4a253]/20 bg-[#12100e]/80 backdrop-blur-md"
             : "border-b border-zinc-200 bg-white"
         }
       >
@@ -114,7 +114,7 @@ export default async function MagazineArticlePage({
             href={`/${loc}`}
             className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
               isNightlife
-                ? "text-zinc-400 hover:text-[#00f0ff]"
+                ? "text-[#a89f91] hover:text-[#e5b96e]"
                 : "text-zinc-500 hover:text-zinc-900"
             }`}
           >
@@ -126,34 +126,34 @@ export default async function MagazineArticlePage({
             <span
               className={
                 isNightlife
-                  ? "rounded-full border border-[#ff2e93]/50 bg-[#ff2e93]/15 px-3 py-0.5 font-bold uppercase tracking-wider text-[#ff85c0]"
+                  ? "rounded-full border border-[#d4a253]/45 bg-[#d4a253]/12 px-3 py-0.5 font-bold uppercase tracking-[0.14em] text-[#e5b96e]"
                   : "font-bold uppercase tracking-wider text-[#d94e34]"
               }
             >
               {themeLabel}
             </span>
-            <span className={isNightlife ? "text-zinc-600" : "text-zinc-300"}>
+            <span className={isNightlife ? "text-[#575048]" : "text-zinc-300"}>
               ·
             </span>
             <span
               className={`inline-flex items-center gap-1 ${
-                isNightlife ? "text-zinc-400" : "text-zinc-500"
+                isNightlife ? "text-[#a89f91]" : "text-zinc-500"
               }`}
             >
               <Clock className="h-3.5 w-3.5" />
               {article.read_time_minutes} {dict.sections.minRead}
             </span>
-            <span className={isNightlife ? "text-zinc-600" : "text-zinc-300"}>
+            <span className={isNightlife ? "text-[#575048]" : "text-zinc-300"}>
               ·
             </span>
-            <span className={isNightlife ? "text-zinc-300" : "text-zinc-600"}>
+            <span className={isNightlife ? "text-[#c7bfb2]" : "text-zinc-600"}>
               {article.author_name}
             </span>
           </div>
 
           <h1
             className={`mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-5xl ${
-              isNightlife ? "text-white" : "text-zinc-900"
+              isNightlife ? "text-[#f5efe6]" : "text-zinc-900"
             }`}
           >
             {title}
@@ -161,7 +161,7 @@ export default async function MagazineArticlePage({
           {subtitle && (
             <p
               className={`mt-4 max-w-2xl text-base leading-relaxed sm:text-lg ${
-                isNightlife ? "text-zinc-300" : "text-zinc-600"
+                isNightlife ? "text-[#c7bfb2]" : "text-zinc-600"
               }`}
             >
               {subtitle}
@@ -171,7 +171,7 @@ export default async function MagazineArticlePage({
           <div
             className={`mt-8 aspect-[16/9] overflow-hidden rounded-2xl border ${
               isNightlife
-                ? "border-[#ff2e93]/30 bg-zinc-900 shadow-[0_20px_50px_-20px_rgba(255,46,147,0.35)]"
+                ? "border-[#d4a253]/30 bg-[#141210] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)]"
                 : "border-zinc-200 bg-zinc-100"
             }`}
           >
@@ -194,7 +194,7 @@ export default async function MagazineArticlePage({
                 <h2
                   key={index}
                   className={`pt-4 text-2xl font-bold tracking-tight sm:text-3xl ${
-                    isNightlife ? "text-white" : "text-zinc-900"
+                    isNightlife ? "text-[#f5efe6]" : "text-zinc-900"
                   }`}
                 >
                   {pickLocalized(block.content, loc)}
@@ -207,7 +207,7 @@ export default async function MagazineArticlePage({
                 <p
                   key={index}
                   className={`whitespace-pre-line text-base leading-8 sm:text-lg ${
-                    isNightlife ? "text-zinc-300" : "text-zinc-700"
+                    isNightlife ? "text-[#d5cdc1]" : "text-zinc-700"
                   }`}
                 >
                   {pickLocalized(block.content, loc)}
@@ -221,7 +221,7 @@ export default async function MagazineArticlePage({
                   key={index}
                   className={
                     isNightlife
-                      ? "my-8 rounded-2xl border-l-4 border-[#00f0ff] bg-white/[0.04] px-6 py-5 text-lg font-medium italic leading-relaxed text-zinc-100"
+                      ? "my-8 rounded-2xl border-l-4 border-[#d4a253] bg-[#161310] px-6 py-5 text-lg font-medium italic leading-relaxed text-[#f5efe6]"
                       : "my-8 rounded-2xl border-l-4 border-[#d94e34] bg-white px-6 py-5 text-lg font-medium italic leading-relaxed text-zinc-800 shadow-xs"
                   }
                 >
