@@ -17,7 +17,12 @@ const AREA_KEYS = [
 const CATEGORY_KEYS = [
   "all",
   "korean-restaurant",
+  "thai-restaurant",
+  "seafood",
+  "japanese-restaurant",
+  "chinese-restaurant",
   "restaurant",
+  "cafe",
   "ktv",
   "spa",
   "rooftop",

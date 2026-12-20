@@ -7,14 +7,18 @@ import { supabase } from "@/lib/supabase";
 
 const CATEGORY_OPTIONS = [
   "korean-restaurant",
+  "thai-restaurant",
+  "seafood",
+  "japanese-restaurant",
+  "chinese-restaurant",
   "restaurant",
+  "cafe",
   "ktv",
   "spa",
   "rooftop",
   "nightlife",
   "beach-club",
   "activity",
-  "cafe",
 ] as const;
 
 const AREA_OPTIONS = [

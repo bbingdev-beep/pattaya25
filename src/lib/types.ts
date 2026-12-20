@@ -20,15 +20,19 @@ export interface Venue {
   booking_mode: BookingMode;
   visible_locales: Locale[];
   category:
-    | "nightlife"
-    | "ktv"
-    | "rooftop"
-    | "restaurant"
     | "korean-restaurant"
+    | "thai-restaurant"
+    | "seafood"
+    | "japanese-restaurant"
+    | "chinese-restaurant"
+    | "restaurant"
+    | "cafe"
+    | "ktv"
     | "spa"
-    | "activity"
+    | "rooftop"
+    | "nightlife"
     | "beach-club"
-    | "cafe";
+    | "activity";
   area:
     | "walking-street"
     | "central-pattaya"

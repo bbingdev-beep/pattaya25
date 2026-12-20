@@ -99,9 +99,14 @@ export default async function HomePage({
                 {(
                   [
                     "korean-restaurant",
+                    "thai-restaurant",
+                    "seafood",
+                    "japanese-restaurant",
+                    "chinese-restaurant",
                     "restaurant",
-                    "beach-club",
+                    "cafe",
                     "spa",
+                    "beach-club",
                     "activity",
                     "rooftop",
                     "nightlife",
