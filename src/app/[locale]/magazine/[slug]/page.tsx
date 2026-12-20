@@ -231,6 +231,37 @@ export default async function MagazineArticlePage({
               );
             }
 
+            if (block.type === "image") {
+              const caption = pickLocalized(block.caption, loc);
+              return (
+                <figure key={index} className="my-8">
+                  <div
+                    className={`overflow-hidden rounded-2xl border ${
+                      isNightlife
+                        ? "border-[#d4a253]/25 bg-[#141210]"
+                        : "border-zinc-200 bg-zinc-100"
+                    }`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={block.url}
+                      alt={caption || title}
+                      className="aspect-[16/10] w-full object-cover"
+                    />
+                  </div>
+                  {caption && (
+                    <figcaption
+                      className={`mt-2.5 text-center text-xs ${
+                        isNightlife ? "text-[#a89f91]" : "text-zinc-500"
+                      }`}
+                    >
+                      {caption}
+                    </figcaption>
+                  )}
+                </figure>
+              );
+            }
+
             if (block.type === "venue_embed") {
               const venue = venuesMap[block.venue_slug];
               if (!venue) return null;

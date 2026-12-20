@@ -66,6 +66,7 @@ export type ArticleBodyBlock =
   | { type: "heading"; content: LocalizedText }
   | { type: "paragraph"; content: LocalizedText }
   | { type: "quote"; content: LocalizedText }
+  | { type: "image"; url: string; caption?: LocalizedText }
   | {
       type: "venue_embed";
       venue_slug: string;
