@@ -16,11 +16,12 @@ const AREA_KEYS = [
 
 const CATEGORY_KEYS = [
   "all",
+  "korean-restaurant",
+  "restaurant",
+  "ktv",
+  "spa",
   "rooftop",
   "nightlife",
-  "ktv",
-  "restaurant",
-  "spa",
   "beach-club",
   "activity",
 ] as const;

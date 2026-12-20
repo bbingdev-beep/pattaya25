@@ -24,6 +24,7 @@ export interface Venue {
     | "ktv"
     | "rooftop"
     | "restaurant"
+    | "korean-restaurant"
     | "spa"
     | "activity"
     | "beach-club"

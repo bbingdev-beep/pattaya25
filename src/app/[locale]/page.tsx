@@ -98,6 +98,7 @@ export default async function HomePage({
               <div className="mt-9 flex flex-wrap gap-2">
                 {(
                   [
+                    "korean-restaurant",
                     "restaurant",
                     "beach-club",
                     "spa",

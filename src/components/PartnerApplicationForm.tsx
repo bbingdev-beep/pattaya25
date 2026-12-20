@@ -6,11 +6,12 @@ import { DICTIONARIES, type Locale } from "@/lib/i18n";
 import { supabase } from "@/lib/supabase";
 
 const CATEGORY_OPTIONS = [
+  "korean-restaurant",
+  "restaurant",
+  "ktv",
+  "spa",
   "rooftop",
   "nightlife",
-  "ktv",
-  "restaurant",
-  "spa",
   "beach-club",
   "activity",
   "cafe",

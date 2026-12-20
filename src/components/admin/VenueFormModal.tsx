@@ -13,11 +13,12 @@ export interface AdminVenueRow extends Venue {
 }
 
 const CATEGORIES = [
+  "korean-restaurant",
+  "restaurant",
+  "ktv",
+  "spa",
   "rooftop",
   "nightlife",
-  "ktv",
-  "restaurant",
-  "spa",
   "beach-club",
   "activity",
   "cafe",
