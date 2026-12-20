@@ -73,6 +73,8 @@ export default async function MagazineArticlePage({
   const subtitle = pickLocalized(article.subtitle, loc);
   const themeLabel = dict.themes[article.theme] ?? article.theme;
   const allowAds = article.show_ads !== false;
+  const isNightlife =
+    article.theme === "nightlife" || article.theme === "tonight";
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -87,45 +89,92 @@ export default async function MagazineArticlePage({
   };
 
   return (
-    <article className="pb-16">
+    <article
+      className={`pb-20 ${
+        isNightlife
+          ? "min-h-screen bg-[#07080f] text-zinc-100 [background-image:radial-gradient(circle_at_15%_0%,rgba(255,46,147,0.16),transparent_40%),radial-gradient(circle_at_85%_12%,rgba(0,240,255,0.12),transparent_42%)]"
+          : ""
+      }`}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
+
       {/* Editorial Article Header */}
-      <header className="border-b border-zinc-200 bg-white">
+      <header
+        className={
+          isNightlife
+            ? "border-b border-white/10 bg-[#0b0d17]/75 backdrop-blur-md"
+            : "border-b border-zinc-200 bg-white"
+        }
+      >
         <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
           <Link
             href={`/${loc}`}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-500 hover:text-zinc-900"
+            className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
+              isNightlife
+                ? "text-zinc-400 hover:text-[#00f0ff]"
+                : "text-zinc-500 hover:text-zinc-900"
+            }`}
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {dict.nav.magazine}
           </Link>
 
           <div className="mt-6 flex flex-wrap items-center gap-2.5 text-xs">
-            <span className="font-bold uppercase tracking-wider text-[#d94e34]">
+            <span
+              className={
+                isNightlife
+                  ? "rounded-full border border-[#ff2e93]/50 bg-[#ff2e93]/15 px-3 py-0.5 font-bold uppercase tracking-wider text-[#ff85c0]"
+                  : "font-bold uppercase tracking-wider text-[#d94e34]"
+              }
+            >
               {themeLabel}
             </span>
-            <span className="text-zinc-300">·</span>
-            <span className="inline-flex items-center gap-1 text-zinc-500">
+            <span className={isNightlife ? "text-zinc-600" : "text-zinc-300"}>
+              ·
+            </span>
+            <span
+              className={`inline-flex items-center gap-1 ${
+                isNightlife ? "text-zinc-400" : "text-zinc-500"
+              }`}
+            >
               <Clock className="h-3.5 w-3.5" />
               {article.read_time_minutes} {dict.sections.minRead}
             </span>
-            <span className="text-zinc-300">·</span>
-            <span className="text-zinc-600">{article.author_name}</span>
+            <span className={isNightlife ? "text-zinc-600" : "text-zinc-300"}>
+              ·
+            </span>
+            <span className={isNightlife ? "text-zinc-300" : "text-zinc-600"}>
+              {article.author_name}
+            </span>
           </div>
 
-          <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-zinc-900 sm:text-5xl">
+          <h1
+            className={`mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-5xl ${
+              isNightlife ? "text-white" : "text-zinc-900"
+            }`}
+          >
             {title}
           </h1>
           {subtitle && (
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg">
+            <p
+              className={`mt-4 max-w-2xl text-base leading-relaxed sm:text-lg ${
+                isNightlife ? "text-zinc-300" : "text-zinc-600"
+              }`}
+            >
               {subtitle}
             </p>
           )}
 
-          <div className="mt-8 aspect-[16/9] overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100">
+          <div
+            className={`mt-8 aspect-[16/9] overflow-hidden rounded-2xl border ${
+              isNightlife
+                ? "border-[#ff2e93]/30 bg-zinc-900 shadow-[0_20px_50px_-20px_rgba(255,46,147,0.35)]"
+                : "border-zinc-200 bg-zinc-100"
+            }`}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={article.cover_image_url}
@@ -144,7 +193,9 @@ export default async function MagazineArticlePage({
               return (
                 <h2
                   key={index}
-                  className="pt-4 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl"
+                  className={`pt-4 text-2xl font-bold tracking-tight sm:text-3xl ${
+                    isNightlife ? "text-white" : "text-zinc-900"
+                  }`}
                 >
                   {pickLocalized(block.content, loc)}
                 </h2>
@@ -155,7 +206,9 @@ export default async function MagazineArticlePage({
               return (
                 <p
                   key={index}
-                  className="text-base leading-8 text-zinc-700 sm:text-lg"
+                  className={`whitespace-pre-line text-base leading-8 sm:text-lg ${
+                    isNightlife ? "text-zinc-300" : "text-zinc-700"
+                  }`}
                 >
                   {pickLocalized(block.content, loc)}
                 </p>
@@ -166,7 +219,11 @@ export default async function MagazineArticlePage({
               return (
                 <blockquote
                   key={index}
-                  className="my-8 rounded-2xl border-l-4 border-[#d94e34] bg-white px-6 py-5 text-lg font-medium italic leading-relaxed text-zinc-800 shadow-xs"
+                  className={
+                    isNightlife
+                      ? "my-8 rounded-2xl border-l-4 border-[#00f0ff] bg-white/[0.04] px-6 py-5 text-lg font-medium italic leading-relaxed text-zinc-100"
+                      : "my-8 rounded-2xl border-l-4 border-[#d94e34] bg-white px-6 py-5 text-lg font-medium italic leading-relaxed text-zinc-800 shadow-xs"
+                  }
                 >
                   “{pickLocalized(block.content, loc)}”
                 </blockquote>
@@ -182,6 +239,7 @@ export default async function MagazineArticlePage({
                   venue={venue}
                   locale={loc}
                   editorNote={block.editor_note}
+                  darkNeon={isNightlife}
                 />
               );
             }
