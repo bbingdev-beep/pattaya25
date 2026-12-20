@@ -230,7 +230,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       instantMessenger: "Instant Messenger Concierge",
       requestBooking: "Request VIP Booking / Voucher",
       editorPickInArticle: "Featured in This Story",
-      viewVenueDetail: "Venue Details & Booking",
+      viewVenueDetail: "View Details",
       relatedStories: "Featured in Stories",
     },
     booking: {
@@ -382,7 +382,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       instantMessenger: "메신저 즉시 문의 & 예약",
       requestBooking: "간편 예약 신청 (바우처 확정)",
       editorPickInArticle: "기사 속 소개된 스팟",
-      viewVenueDetail: "매장 상세 & 특가 예약",
+      viewVenueDetail: "매장 상세",
       relatedStories: "이 매장이 소개된 매거진",
     },
     booking: {
@@ -534,7 +534,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       instantMessenger: "แชทจองด่วนผ่านเมสเซนเจอร์",
       requestBooking: "ส่งคำขอจองโต๊ะ / วอเชอร์",
       editorPickInArticle: "ร้านแนะนำในบทความนี้",
-      viewVenueDetail: "ดูรายละเอียดและจอง",
+      viewVenueDetail: "ดูรายละเอียด",
       relatedStories: "ปรากฏในบทความ",
     },
     booking: {
@@ -685,7 +685,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       instantMessenger: "メッセンジャーで即時相談・予約",
       requestBooking: "かんたん予約リクエスト（バウチャー確定）",
       editorPickInArticle: "この記事で紹介したスポット",
-      viewVenueDetail: "詳細＆特典予約",
+      viewVenueDetail: "店舗詳細",
       relatedStories: "このお店が紹介された記事",
     },
     booking: {
@@ -836,7 +836,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       instantMessenger: "即时通讯礼宾咨询",
       requestBooking: "提交VIP预订 / 领券",
       editorPickInArticle: "本期推荐商户",
-      viewVenueDetail: "查看详情与特惠",
+      viewVenueDetail: "查看详情",
       relatedStories: "相关杂志特辑",
     },
     booking: {
