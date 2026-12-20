@@ -1,10 +1,21 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
+
 export const metadata: Metadata = {
   title: "pattaya25 — Pattaya Local Magazine & VIP Booking Guide",
   description:
-    "Pattaya's 4-language local magazine and concierge booking platform. Discover curated beaches, rooftops, local Naklua seafood, spas, and yachts.",
+    "Pattaya's 5-language local magazine and concierge booking platform. Discover curated beaches, rooftops, local Naklua seafood, spas, and yachts.",
+  ...(allowIndexing
+    ? {}
+    : {
+        robots: {
+          index: false,
+          follow: false,
+          nocache: true,
+        },
+      }),
 };
 
 export default function RootLayout({

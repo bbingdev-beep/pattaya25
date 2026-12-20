@@ -18,7 +18,8 @@
   - 밤문화 기사는 `show_ads = false`로 광고 자동 제외 유지
 
 ## 배포 & 확장
-- [ ] **Vercel 배포 + 커스텀 도메인 연결**
+- [x] **Vercel 배포 + 커스텀 도메인(`pattaya25.com`) 연결**
+- [ ] **정식 오픈 시 검색엔진 허용 전환**: Vercel 환경변수에 `NEXT_PUBLIC_ALLOW_INDEXING=true` 추가 후 재배포 (현재는 `noindex, nofollow` + `robots.txt Disallow: /` 차단 상태)
 - [ ] **Google Search Console / 네이버 서치어드바이저에 `/sitemap.xml` 등록**
 - [ ] **관리자(`/admin`) 기능 점진적 확장 & 본인 이메일로 관리자 계정 교체**
 - [ ] **실제 트래픽/수익화 본격화 시 Vercel Pro / Supabase Pro 전환 검토**
