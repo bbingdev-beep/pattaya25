@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #faf9f6;
+  --bg-card: #ffffff;
+  --ink-primary: #18181b;
+  --ink-muted: #52525b;
+  --accent-coral: #d94e34;
+  --accent-coral-hover: #c03e26;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-ivory);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-ivory);
+    color: var(--ink-primary);
+    font-family: "Space Grotesk", "Noto Sans KR", "Noto Sans JP", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+  }
+}
+
+.editorial-card {
+  background-color: #ffffff;
+  border: 1px solid #e4e4e7;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.editorial-card:hover {
+  border-color: #d4d4d8;
+  box-shadow: 0 12px 30px -12px rgba(24, 24, 27, 0.12);
+}
+
+.btn-coral {
+  background-color: var(--accent-coral);
+  color: #ffffff;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-coral:hover {
+  background-color: var(--accent-coral-hover);
+  transform: translateY(-1px);
+}
+
+.btn-ink {
+  background-color: #18181b;
+  color: #ffffff;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-ink:hover {
+  background-color: #27272a;
+  transform: translateY(-1px);
+}
