@@ -20,6 +20,7 @@ import { getArticlesForVenue, getVenueBySlug } from "@/lib/queries";
 import { BookingConciergeBox } from "@/components/BookingConciergeBox";
 import { DirectPromoSidebarBox } from "@/components/DirectPromoSidebarBox";
 import { ArticleCard } from "@/components/ArticleCard";
+import { VenuePhotoGallery } from "@/components/VenuePhotoGallery";
 
 export const revalidate = 60;
 
@@ -106,14 +107,11 @@ export default async function VenueDetailPage({
         {/* Left: Original Wide Editorial Venue Layout */}
         <div className="space-y-8 lg:col-span-7 xl:col-span-8">
           <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
-            <div className="relative aspect-[16/10] bg-zinc-100">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={venue.cover_image_url}
-                alt={name}
-                className="h-full w-full object-cover"
-              />
-            </div>
+            <VenuePhotoGallery
+              coverImageUrl={venue.cover_image_url}
+              galleryUrls={venue.gallery_urls}
+              venueName={name}
+            />
 
             <div className="p-6 sm:p-8">
               <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -182,30 +180,6 @@ export default async function VenueDetailPage({
                 {description}
               </p>
               <p className="mt-4 text-xs text-zinc-500">{venue.address}</p>
-
-              {/* Real Venue Photo Gallery if present */}
-              {venue.gallery_urls && venue.gallery_urls.length > 0 && (
-                <div className="mt-6 border-t border-zinc-100 pt-6">
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                    {venue.gallery_urls.map((imgUrl, idx) => (
-                      <a
-                        key={idx}
-                        href={imgUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100"
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={imgUrl}
-                          alt={`${name} photo ${idx + 1}`}
-                          className="aspect-[4/3] h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
 
               {/* Signature Highlights if present (especially useful for direct_promo venues) */}
               {highlights.length > 0 && (
