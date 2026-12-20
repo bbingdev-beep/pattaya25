@@ -81,6 +81,8 @@ export function ArticleFormModal({
         ...prev,
         { type: "venue_embed", venue_slug: defaultSlug, editor_note: {} },
       ]);
+    } else if (type === "image") {
+      setBlocks((prev) => [...prev, { type: "image", url: "", caption: {} }]);
     } else {
       setBlocks((prev) => [...prev, { type, content: {} }]);
     }
@@ -93,10 +95,36 @@ export function ArticleFormModal({
   const updateTextBlock = (index: number, value: string) => {
     setBlocks((prev) =>
       prev.map((block, i) => {
-        if (i !== index || block.type === "venue_embed") return block;
+        if (
+          i !== index ||
+          block.type === "venue_embed" ||
+          block.type === "image"
+        )
+          return block;
         return {
           ...block,
           content: { ...block.content, [activeLang]: value },
+        };
+      })
+    );
+  };
+
+  const updateImageBlockUrl = (index: number, url: string) => {
+    setBlocks((prev) =>
+      prev.map((block, i) => {
+        if (i !== index || block.type !== "image") return block;
+        return { ...block, url };
+      })
+    );
+  };
+
+  const updateImageBlockCaption = (index: number, value: string) => {
+    setBlocks((prev) =>
+      prev.map((block, i) => {
+        if (i !== index || block.type !== "image") return block;
+        return {
+          ...block,
+          caption: { ...(block.caption ?? {}), [activeLang]: value },
         };
       })
     );
@@ -439,6 +467,13 @@ export function ArticleFormModal({
                   </button>
                   <button
                     type="button"
+                    onClick={() => addBlock("image")}
+                    className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-700 hover:border-zinc-400"
+                  >
+                    <Plus className="h-3 w-3" /> 이미지
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => addBlock("venue_embed")}
                     className="inline-flex items-center gap-1 rounded-lg border border-[#d94e34] bg-[#fdf2f0] px-2.5 py-1 text-xs font-semibold text-[#c03e26]"
                   >
@@ -489,6 +524,24 @@ export function ArticleFormModal({
                             updateVenueBlockNote(idx, e.target.value)
                           }
                           placeholder={`에디터 팁 (${LOCALE_META[activeLang].short})`}
+                          className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-xs"
+                        />
+                      </div>
+                    ) : block.type === "image" ? (
+                      <div className="space-y-2">
+                        <ImageUploadField
+                          label="본문 이미지"
+                          folder="articles"
+                          value={block.url}
+                          onChange={(url) => updateImageBlockUrl(idx, url)}
+                        />
+                        <input
+                          type="text"
+                          value={block.caption?.[activeLang] ?? ""}
+                          onChange={(e) =>
+                            updateImageBlockCaption(idx, e.target.value)
+                          }
+                          placeholder={`이미지 캡션 (${LOCALE_META[activeLang].short})`}
                           className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-xs"
                         />
                       </div>
