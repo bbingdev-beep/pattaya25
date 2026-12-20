@@ -49,6 +49,7 @@ export interface Venue {
   google_maps_url: string | null;
   opening_hours: string;
   price_tier: number;
+  price_range?: string | null;
   cover_image_url: string;
   gallery_urls: string[];
   tags: string[];

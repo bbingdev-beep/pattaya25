@@ -82,6 +82,7 @@ export function VenueFormModal({
   const [googleMapsUrl, setGoogleMapsUrl] = useState(venue?.google_maps_url ?? "");
   const [openingHours, setOpeningHours] = useState(venue?.opening_hours ?? "11:00 – 23:00");
   const [priceTier, setPriceTier] = useState(venue?.price_tier ?? 2);
+  const [priceRange, setPriceRange] = useState(venue?.price_range ?? "");
   const [rating, setRating] = useState(Number(venue?.rating ?? 4.7));
   const [coverImageUrl, setCoverImageUrl] = useState(
     venue?.cover_image_url ??
@@ -134,6 +135,7 @@ export function VenueFormModal({
       google_maps_url: googleMapsUrl.trim() || null,
       opening_hours: openingHours.trim(),
       price_tier: Number(priceTier),
+      price_range: priceRange.trim() || null,
       rating: Number(rating),
       cover_image_url: coverImageUrl.trim(),
       tags: tagsText
@@ -383,6 +385,19 @@ export function VenueFormModal({
                 className="w-full rounded-xl border border-zinc-200 bg-[#faf9f6] px-3 py-2 text-sm"
               />
             </div>
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-zinc-700">
+              표시 가격대 (선택, 비워두면 상세페이지에서 숨김)
+            </label>
+            <input
+              type="text"
+              value={priceRange}
+              onChange={(e) => setPriceRange(e.target.value)}
+              placeholder="예: 200–400 THB 또는 2,300–3,500 THB"
+              className="w-full rounded-xl border border-zinc-200 bg-[#faf9f6] px-3 py-2 text-sm"
+            />
           </div>
 
           {/* 4-Language Content Section */}

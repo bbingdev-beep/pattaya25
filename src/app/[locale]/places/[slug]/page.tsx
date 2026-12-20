@@ -132,7 +132,11 @@ export default async function VenueDetailPage({
               </p>
 
               {/* Info Grid */}
-              <div className="mt-6 grid gap-3 border-y border-zinc-100 py-5 sm:grid-cols-3">
+              <div
+                className={`mt-6 grid gap-3 border-y border-zinc-100 py-5 ${
+                  venue.price_range ? "sm:grid-cols-3" : "sm:grid-cols-2"
+                }`}
+              >
                 <div>
                   <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
                     <Clock className="h-3.5 w-3.5 text-[#d94e34]" />
@@ -143,15 +147,17 @@ export default async function VenueDetailPage({
                   </p>
                 </div>
 
-                <div>
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-                    <Tag className="h-3.5 w-3.5 text-[#d94e34]" />
-                    {dict.venue.priceRange}
+                {venue.price_range && (
+                  <div>
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                      <Tag className="h-3.5 w-3.5 text-[#d94e34]" />
+                      {dict.venue.priceRange}
+                    </div>
+                    <p className="mt-1.5 text-sm font-semibold text-zinc-900">
+                      {venue.price_range}
+                    </p>
                   </div>
-                  <p className="mt-1.5 text-sm font-semibold text-zinc-900">
-                    {"฿".repeat(venue.price_tier)}
-                  </p>
-                </div>
+                )}
 
                 <div>
                   <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
