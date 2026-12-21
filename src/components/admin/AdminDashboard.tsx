@@ -72,7 +72,7 @@ interface ClickRow {
 export function AdminDashboard() {
   const [session, setSession] = useState<Session | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
-  const [email, setEmail] = useState("pattaya25.admin@gmail.com");
+  const [email, setEmail] = useState("bbingdev@gmail.com");
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState<string | null>(null);
   const [signingIn, setSigningIn] = useState(false);
