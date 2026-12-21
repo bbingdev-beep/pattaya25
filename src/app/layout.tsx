@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import "./globals.css";
 
 const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING !== "false";
@@ -47,6 +48,7 @@ export default function RootLayout({
         )}
       </head>
       <body className="antialiased selection:bg-[#d94e34]/15 selection:text-[#18181b]">
+        <GoogleAnalytics />
         {children}
       </body>
     </html>

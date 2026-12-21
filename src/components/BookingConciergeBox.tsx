@@ -122,6 +122,20 @@ export function BookingConciergeBox({
       // Never block user confirmation if notification fails
     });
 
+    // Track booking conversion in Google Analytics (GA4)
+    if (typeof window !== "undefined") {
+      const gtag = (window as Window & { gtag?: (...args: unknown[]) => void })
+        .gtag;
+      gtag?.("event", "generate_lead", {
+        venue_slug: venue.slug,
+        venue_category: venue.category,
+        locale,
+        party_size: payload.party_size,
+        value: payload.estimated_total_thb ?? 0,
+        currency: "THB",
+      });
+    }
+
     setSubmitting(false);
     setSubmitted(true);
   };
