@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
+const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING !== "false";
 
 export const metadata: Metadata = {
   title: "pattaya25 — Pattaya Local Magazine & VIP Booking Guide",
