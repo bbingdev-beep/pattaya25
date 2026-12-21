@@ -85,16 +85,6 @@ export function EmbeddedVenueCard({
                 {dict.venue.viewVenueDetail}
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
-              {venue.google_maps_url && (
-                <a
-                  href={venue.google_maps_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-[#d4a253]/30 px-3.5 py-2 text-xs font-medium text-[#d8cfc2] transition-colors hover:border-[#e5b96e] hover:text-[#f5efe6]"
-                >
-                  {dict.venue.openInMaps}
-                </a>
-              )}
             </div>
           </div>
         </div>
@@ -159,16 +149,6 @@ export function EmbeddedVenueCard({
               {dict.venue.viewVenueDetail}
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
-            {venue.google_maps_url && (
-              <a
-                href={venue.google_maps_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-zinc-200 px-3.5 py-2 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-900"
-              >
-                {dict.venue.openInMaps}
-              </a>
-            )}
           </div>
         </div>
       </div>
