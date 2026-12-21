@@ -17,6 +17,7 @@ const AREA_KEYS = [
 const CATEGORY_KEYS = [
   "all",
   "korean-restaurant",
+  "pool-villa",
   "thai-restaurant",
   "seafood",
   "japanese-restaurant",

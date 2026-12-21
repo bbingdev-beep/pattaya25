@@ -7,6 +7,7 @@ import { supabase } from "@/lib/supabase";
 
 const CATEGORY_OPTIONS = [
   "korean-restaurant",
+  "pool-villa",
   "thai-restaurant",
   "seafood",
   "japanese-restaurant",

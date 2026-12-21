@@ -14,6 +14,7 @@ export interface AdminVenueRow extends Venue {
 
 const CATEGORIES = [
   "korean-restaurant",
+  "pool-villa",
   "thai-restaurant",
   "seafood",
   "japanese-restaurant",

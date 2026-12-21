@@ -102,6 +102,7 @@ export default async function HomePage({
                 {(
                   [
                     "korean-restaurant",
+                    "pool-villa",
                     "thai-restaurant",
                     "seafood",
                     "japanese-restaurant",

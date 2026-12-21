@@ -211,6 +211,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       activity: "Yacht & Activity",
       "beach-club": "Beach Club",
       cafe: "Cafe",
+      "pool-villa": "Pool Villa",
     },
     themes: {
       tonight: "Tonight's Pick",
@@ -363,6 +364,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       activity: "요트 & 액티비티",
       "beach-club": "비치 클럽",
       cafe: "카페",
+      "pool-villa": "풀빌라",
     },
     themes: {
       tonight: "오늘 밤 코스",
@@ -515,6 +517,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       activity: "เรือยอชต์และกิจกรรม",
       "beach-club": "บีชคลับ",
       cafe: "คาเฟ่",
+      "pool-villa": "พูลวิลล่า",
     },
     themes: {
       tonight: "แพลนคืนนี้",
@@ -666,6 +669,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       activity: "ヨット＆アクティビティ",
       "beach-club": "ビーチクラブ",
       cafe: "カフェ",
+      "pool-villa": "プールヴィラ",
     },
     themes: {
       tonight: "今夜のおすすめ",
@@ -817,6 +821,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       activity: "游艇与玩乐",
       "beach-club": "海滩俱乐部",
       cafe: "咖啡馆",
+      "pool-villa": "泳池别墅",
     },
     themes: {
       tonight: "今夜精选",

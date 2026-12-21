@@ -27,6 +27,7 @@ export interface Venue {
     | "chinese-restaurant"
     | "restaurant"
     | "cafe"
+    | "pool-villa"
     | "ktv"
     | "spa"
     | "rooftop"
