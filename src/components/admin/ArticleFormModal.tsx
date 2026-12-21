@@ -74,7 +74,9 @@ export function ArticleFormModal({
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const addBlock = (type: ArticleBodyBlock["type"]) => {
+  const addBlock = (
+    type: "heading" | "paragraph" | "quote" | "image" | "venue_embed"
+  ) => {
     if (type === "venue_embed") {
       const defaultSlug = venues[0]?.slug ?? "";
       setBlocks((prev) => [
@@ -97,8 +99,9 @@ export function ArticleFormModal({
       prev.map((block, i) => {
         if (
           i !== index ||
-          block.type === "venue_embed" ||
-          block.type === "image"
+          (block.type !== "heading" &&
+            block.type !== "paragraph" &&
+            block.type !== "quote")
         )
           return block;
         return {
@@ -545,7 +548,9 @@ export function ArticleFormModal({
                           className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-xs"
                         />
                       </div>
-                    ) : (
+                    ) : block.type === "heading" ||
+                      block.type === "paragraph" ||
+                      block.type === "quote" ? (
                       <textarea
                         rows={block.type === "heading" ? 1 : 3}
                         value={block.content[activeLang] ?? ""}
@@ -553,6 +558,11 @@ export function ArticleFormModal({
                         placeholder={`${block.type} 내용 (${LOCALE_META[activeLang].short})`}
                         className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm"
                       />
+                    ) : (
+                      <div className="rounded-lg border border-zinc-200 bg-[#faf9f6] px-3 py-2 text-xs text-zinc-600">
+                        구조화 리치 블록 (<strong>{block.type}</strong> ·{" "}
+                        {block.items.length}개 항목) — 저장 시 그대로 유지됩니다.
+                      </div>
                     )}
                   </div>
                 ))}

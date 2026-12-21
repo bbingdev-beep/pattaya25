@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ChevronDown, Clock } from "lucide-react";
 import {
   DICTIONARIES,
   isValidLocale,
@@ -88,6 +88,31 @@ export default async function MagazineArticlePage({
     mainEntityOfPage: `${SITE_URL}/${loc}/magazine/${article.slug}`,
   };
 
+  const faqItems = article.body_blocks
+    .filter((b): b is Extract<typeof b, { type: "faq" }> => b.type === "faq")
+    .flatMap((b) => b.items)
+    .map((item) => ({
+      q: pickLocalized(item.q, loc),
+      a: pickLocalized(item.a, loc),
+    }))
+    .filter((x) => x.q && x.a);
+
+  const faqJsonLd =
+    faqItems.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqItems.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: item.a,
+            },
+          })),
+        }
+      : null;
+
   return (
     <article
       data-nightlife-page={isNightlife ? "true" : undefined}
@@ -101,6 +126,12 @@ export default async function MagazineArticlePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
 
       {/* Editorial Article Header */}
       <header
@@ -186,9 +217,9 @@ export default async function MagazineArticlePage({
         </div>
       </header>
 
-      {/* Editorial Body with Embedded Venue Cards */}
-      <div className="mx-auto max-w-3xl px-4 pt-12 sm:px-6">
-        <div className="space-y-6">
+      {/* Editorial Body with Embedded Venue Cards & Rich Decision Modules */}
+      <div className="mx-auto max-w-4xl px-4 pt-10 sm:px-6 lg:px-8">
+        <div className="space-y-7">
           {article.body_blocks.map((block, index) => {
             if (block.type === "heading") {
               return (
@@ -273,6 +304,312 @@ export default async function MagazineArticlePage({
                   editorNote={block.editor_note}
                   darkNeon={isNightlife}
                 />
+              );
+            }
+
+            if (block.type === "metrics") {
+              return (
+                <div
+                  key={index}
+                  className="my-6 grid grid-cols-2 gap-3 sm:grid-cols-4"
+                >
+                  {block.items.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className={
+                        isNightlife
+                          ? "rounded-2xl border border-[#d4a253]/25 bg-[#15120f] p-4"
+                          : "rounded-2xl border border-zinc-200 bg-white p-4 shadow-2xs"
+                      }
+                    >
+                      <p
+                        className={`text-[11px] font-bold uppercase tracking-wider ${
+                          isNightlife ? "text-[#a89f91]" : "text-zinc-400"
+                        }`}
+                      >
+                        {pickLocalized(item.label, loc)}
+                      </p>
+                      <p
+                        className={`mt-1.5 text-lg font-bold tracking-tight sm:text-xl ${
+                          isNightlife ? "text-[#e5b96e]" : "text-zinc-900"
+                        }`}
+                      >
+                        {pickLocalized(item.value, loc)}
+                      </p>
+                      {item.sub && (
+                        <p
+                          className={`mt-1 text-xs leading-snug ${
+                            isNightlife ? "text-[#9c9284]" : "text-zinc-500"
+                          }`}
+                        >
+                          {pickLocalized(item.sub, loc)}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              );
+            }
+
+            if (block.type === "timeline") {
+              const sectionTitle = block.title
+                ? pickLocalized(block.title, loc)
+                : "";
+              return (
+                <section key={index} className="my-8 space-y-4">
+                  {sectionTitle && (
+                    <h3
+                      className={`text-xl font-bold tracking-tight sm:text-2xl ${
+                        isNightlife ? "text-[#f5efe6]" : "text-zinc-900"
+                      }`}
+                    >
+                      {sectionTitle}
+                    </h3>
+                  )}
+                  <div className="space-y-3">
+                    {block.items.map((step, idx) => (
+                      <div
+                        key={idx}
+                        className={
+                          isNightlife
+                            ? "flex gap-4 rounded-2xl border border-[#d4a253]/20 bg-[#15120f] p-4 sm:p-5"
+                            : "flex gap-4 rounded-2xl border border-zinc-200 bg-white p-4 shadow-2xs sm:p-5"
+                        }
+                      >
+                        <div
+                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                            isNightlife
+                              ? "bg-[#d4a253]/15 text-[#e5b96e] ring-1 ring-[#d4a253]/40"
+                              : "bg-[#fdf2f0] text-[#d94e34] ring-1 ring-[#d94e34]/20"
+                          }`}
+                        >
+                          {pickLocalized(step.badge, loc)}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            {step.time && (
+                              <span
+                                className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${
+                                  isNightlife
+                                    ? "bg-[#d4a253]/12 text-[#e5b96e]"
+                                    : "bg-zinc-100 text-zinc-700"
+                                }`}
+                              >
+                                {pickLocalized(step.time, loc)}
+                              </span>
+                            )}
+                            <h4
+                              className={`text-sm font-bold sm:text-base ${
+                                isNightlife ? "text-[#f5efe6]" : "text-zinc-900"
+                              }`}
+                            >
+                              {pickLocalized(step.title, loc)}
+                            </h4>
+                          </div>
+                          <p
+                            className={`mt-1.5 text-sm leading-relaxed ${
+                              isNightlife ? "text-[#c7bfb2]" : "text-zinc-600"
+                            }`}
+                          >
+                            {pickLocalized(step.detail, loc)}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              );
+            }
+
+            if (block.type === "comparison") {
+              const sectionTitle = block.title
+                ? pickLocalized(block.title, loc)
+                : "";
+              const gridCols =
+                block.items.length === 2
+                  ? "sm:grid-cols-2"
+                  : "sm:grid-cols-2 lg:grid-cols-3";
+              return (
+                <section key={index} className="my-8 space-y-4">
+                  {sectionTitle && (
+                    <h3
+                      className={`text-xl font-bold tracking-tight sm:text-2xl ${
+                        isNightlife ? "text-[#f5efe6]" : "text-zinc-900"
+                      }`}
+                    >
+                      {sectionTitle}
+                    </h3>
+                  )}
+                  <div className={`grid gap-4 ${gridCols}`}>
+                    {block.items.map((card, idx) => (
+                      <div
+                        key={idx}
+                        className={
+                          isNightlife
+                            ? "flex flex-col rounded-2xl border border-[#d4a253]/25 bg-[#15120f] p-5"
+                            : "flex flex-col rounded-2xl border border-zinc-200 bg-white p-5 shadow-2xs"
+                        }
+                      >
+                        {card.tag && (
+                          <span
+                            className={`w-fit rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
+                              isNightlife
+                                ? "bg-[#d4a253]/15 text-[#e5b96e]"
+                                : "bg-[#fdf2f0] text-[#c03e26]"
+                            }`}
+                          >
+                            {pickLocalized(card.tag, loc)}
+                          </span>
+                        )}
+                        <h4
+                          className={`mt-2.5 text-base font-bold sm:text-lg ${
+                            isNightlife ? "text-[#f5efe6]" : "text-zinc-900"
+                          }`}
+                        >
+                          {pickLocalized(card.title, loc)}
+                        </h4>
+                        {card.price && (
+                          <p
+                            className={`mt-1 text-sm font-bold ${
+                              isNightlife ? "text-[#e5b96e]" : "text-[#d94e34]"
+                            }`}
+                          >
+                            {pickLocalized(card.price, loc)}
+                          </p>
+                        )}
+                        <ul className="mt-3.5 space-y-2 text-xs leading-relaxed sm:text-sm">
+                          {card.points.map((pt, pIdx) => (
+                            <li
+                              key={pIdx}
+                              className={`flex items-start gap-2 ${
+                                isNightlife ? "text-[#cfc7ba]" : "text-zinc-600"
+                              }`}
+                            >
+                              <CheckCircle2
+                                className={`mt-0.5 h-4 w-4 shrink-0 ${
+                                  isNightlife
+                                    ? "text-[#d4a253]"
+                                    : "text-[#d94e34]"
+                                }`}
+                              />
+                              <span>{pickLocalized(pt, loc)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              );
+            }
+
+            if (block.type === "checklist") {
+              const sectionTitle = block.title
+                ? pickLocalized(block.title, loc)
+                : "";
+              return (
+                <section key={index} className="my-8 space-y-4">
+                  {sectionTitle && (
+                    <h3
+                      className={`text-xl font-bold tracking-tight sm:text-2xl ${
+                        isNightlife ? "text-[#f5efe6]" : "text-zinc-900"
+                      }`}
+                    >
+                      {sectionTitle}
+                    </h3>
+                  )}
+                  <div className="grid gap-3.5 sm:grid-cols-2">
+                    {block.items.map((item, idx) => (
+                      <div
+                        key={idx}
+                        className={
+                          isNightlife
+                            ? "rounded-2xl border border-[#d4a253]/20 border-l-4 border-l-[#d4a253] bg-[#15120f] p-4"
+                            : "rounded-2xl border border-zinc-200 border-l-4 border-l-[#d94e34] bg-white p-4 shadow-2xs"
+                        }
+                      >
+                        <div className="flex items-center gap-2">
+                          <span
+                            className={`text-xs font-extrabold ${
+                              isNightlife ? "text-[#e5b96e]" : "text-[#d94e34]"
+                            }`}
+                          >
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          <h4
+                            className={`text-sm font-bold ${
+                              isNightlife ? "text-[#f5efe6]" : "text-zinc-900"
+                            }`}
+                          >
+                            {pickLocalized(item.title, loc)}
+                          </h4>
+                        </div>
+                        <p
+                          className={`mt-1.5 text-xs leading-relaxed sm:text-sm ${
+                            isNightlife ? "text-[#c7bfb2]" : "text-zinc-600"
+                          }`}
+                        >
+                          {pickLocalized(item.detail, loc)}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              );
+            }
+
+            if (block.type === "faq") {
+              const sectionTitle = block.title
+                ? pickLocalized(block.title, loc)
+                : "FAQ";
+              return (
+                <section
+                  key={index}
+                  className={
+                    isNightlife
+                      ? "my-10 rounded-2xl border border-[#d4a253]/25 bg-[#15120f] p-5 sm:p-7"
+                      : "my-10 rounded-2xl border border-zinc-200 bg-white p-5 shadow-2xs sm:p-7"
+                  }
+                >
+                  <h3
+                    className={`mb-4 text-xl font-bold tracking-tight sm:text-2xl ${
+                      isNightlife ? "text-[#f5efe6]" : "text-zinc-900"
+                    }`}
+                  >
+                    {sectionTitle}
+                  </h3>
+                  <div
+                    className={
+                      isNightlife
+                        ? "divide-y divide-[#d4a253]/15"
+                        : "divide-y divide-zinc-100"
+                    }
+                  >
+                    {block.items.map((item, idx) => (
+                      <details key={idx} className="group py-3.5 first:pt-0 last:pb-0">
+                        <summary
+                          className={`flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold sm:text-base ${
+                            isNightlife ? "text-[#f5efe6]" : "text-zinc-900"
+                          }`}
+                        >
+                          <span>{pickLocalized(item.q, loc)}</span>
+                          <ChevronDown
+                            className={`h-4 w-4 shrink-0 transition-transform group-open:rotate-180 ${
+                              isNightlife ? "text-[#e5b96e]" : "text-zinc-400"
+                            }`}
+                          />
+                        </summary>
+                        <p
+                          className={`mt-2.5 text-sm leading-relaxed ${
+                            isNightlife ? "text-[#c7bfb2]" : "text-zinc-600"
+                          }`}
+                        >
+                          {pickLocalized(item.a, loc)}
+                        </p>
+                      </details>
+                    ))}
+                  </div>
+                </section>
               );
             }
 

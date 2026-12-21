@@ -77,6 +77,50 @@ export type ArticleBodyBlock =
       type: "venue_embed";
       venue_slug: string;
       editor_note?: LocalizedText;
+    }
+  | {
+      type: "metrics";
+      items: {
+        label: LocalizedText;
+        value: LocalizedText;
+        sub?: LocalizedText;
+      }[];
+    }
+  | {
+      type: "timeline";
+      title?: LocalizedText;
+      items: {
+        badge: LocalizedText;
+        time?: LocalizedText;
+        title: LocalizedText;
+        detail: LocalizedText;
+      }[];
+    }
+  | {
+      type: "comparison";
+      title?: LocalizedText;
+      items: {
+        tag?: LocalizedText;
+        title: LocalizedText;
+        price?: LocalizedText;
+        points: LocalizedText[];
+      }[];
+    }
+  | {
+      type: "checklist";
+      title?: LocalizedText;
+      items: {
+        title: LocalizedText;
+        detail: LocalizedText;
+      }[];
+    }
+  | {
+      type: "faq";
+      title?: LocalizedText;
+      items: {
+        q: LocalizedText;
+        a: LocalizedText;
+      }[];
     };
 
 export interface Article {
