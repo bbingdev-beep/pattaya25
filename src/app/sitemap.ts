@@ -31,6 +31,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.5,
       },
       {
+        url: `${SITE_URL}/${locale}/magazine`,
+        lastModified: now,
+        changeFrequency: "daily",
+        priority: 0.8,
+      },
+      {
         url: `${SITE_URL}/${locale}/about`,
         lastModified: now,
         changeFrequency: "monthly",

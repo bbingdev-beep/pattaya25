@@ -44,7 +44,7 @@ export function Navbar({ locale }: { locale: Locale }) {
   };
 
   const navItems = [
-    { href: `/${locale}`, label: dict.nav.magazine },
+    { href: `/${locale}/magazine`, label: dict.nav.magazine },
     { href: `/${locale}/places`, label: dict.nav.places },
     {
       href: `/${locale}/places?time=night`,
