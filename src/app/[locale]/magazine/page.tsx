@@ -45,7 +45,7 @@ export default async function MagazineListPage({
           {dict.filters.noResults}
         </div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2">
           {articles.map((article) => (
             <ArticleCard key={article.id} article={article} locale={loc} />
           ))}
