@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { DICTIONARIES, isValidLocale, type Locale } from "@/lib/i18n";
 import { getPublishedArticles } from "@/lib/queries";
+import { buildAlternates } from "@/lib/seo";
 import { ArticleCard } from "@/components/ArticleCard";
 
 export const revalidate = 600;
@@ -15,7 +16,7 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {};
   return {
     title: `${DICTIONARIES[locale as Locale].nav.magazine} | pattaya25`,
-    alternates: { canonical: `/${locale}/magazine` },
+    alternates: buildAlternates(locale as Locale, "/magazine"),
   };
 }
 

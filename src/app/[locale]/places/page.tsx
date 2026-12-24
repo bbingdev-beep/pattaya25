@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { buildAlternates } from "@/lib/seo";
 import { Suspense } from "react";
 import { DICTIONARIES, isValidLocale, type Locale } from "@/lib/i18n";
 import { getPublishedVenuesPage } from "@/lib/queries";
@@ -9,6 +11,29 @@ import { Pagination } from "@/components/Pagination";
 export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 12;
+
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ page?: string; area?: string; category?: string; time?: string; partner?: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isValidLocale(locale)) return {};
+  const sp = await searchParams;
+  const filtered = sp.area || sp.category || sp.time || sp.partner;
+  const pageNo = Number(sp.page ?? "1") || 1;
+  const alternates = buildAlternates(locale as Locale, "/places");
+  if (!filtered && pageNo > 1) {
+    alternates.canonical = `${alternates.canonical}?page=${pageNo}`;
+  }
+  return {
+    title: `${DICTIONARIES[locale as Locale].nav.places} | pattaya25`,
+    alternates,
+    ...(filtered ? { robots: { index: false, follow: true } } : {}),
+  };
+}
 
 export default async function PlacesDirectoryPage({
   params,
