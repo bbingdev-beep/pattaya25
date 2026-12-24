@@ -17,35 +17,35 @@ const TEXT: Record<
     kakao: "카카오톡",
     line: "라인",
     copied: "카카오톡 ID를 복사했습니다. 카카오톡 → 친구 추가 → ID로 추가에 붙여넣어 주세요.",
-    failed: "카카오톡 → 친구 추가 → ID로 추가에서 아래 ID를 검색해 주세요.",
+    failed: "카카오톡 → 친구 추가 → ID로 추가에서 pattaya25를 검색해 주세요.",
   },
   en: {
     title: "Ask about booking by messenger",
     kakao: "KakaoTalk",
     line: "LINE",
     copied: "KakaoTalk ID copied. In KakaoTalk, choose Add Friend → Add by ID and paste it.",
-    failed: "In KakaoTalk, choose Add Friend → Add by ID and search the ID below.",
+    failed: "In KakaoTalk, choose Add Friend → Add by ID and search pattaya25.",
   },
   th: {
     title: "สอบถามการจองผ่านแชท",
     kakao: "KakaoTalk",
     line: "LINE",
     copied: "คัดลอก KakaoTalk ID แล้ว เปิด KakaoTalk → เพิ่มเพื่อน → เพิ่มด้วย ID แล้ววาง",
-    failed: "เปิด KakaoTalk → เพิ่มเพื่อน → เพิ่มด้วย ID แล้วค้นหา ID ด้านล่าง",
+    failed: "เปิด KakaoTalk → เพิ่มเพื่อน → เพิ่มด้วย ID แล้วค้นหา pattaya25",
   },
   ja: {
     title: "メッセンジャーで予約のお問い合わせ",
     kakao: "カカオトーク",
     line: "LINE",
     copied: "カカオトークIDをコピーしました。友だち追加 → ID検索に貼り付けてください。",
-    failed: "カカオトークの友だち追加 → ID検索で下記のIDを検索してください。",
+    failed: "カカオトークの友だち追加 → ID検索でpattaya25を検索してください。",
   },
   zh: {
     title: "通过聊天软件咨询预订",
     kakao: "KakaoTalk",
     line: "LINE",
     copied: "已复制KakaoTalk ID。请在KakaoTalk中选择添加好友 → 按ID添加并粘贴。",
-    failed: "请在KakaoTalk中选择添加好友 → 按ID添加，搜索下方ID。",
+    failed: "请在KakaoTalk中选择添加好友 → 按ID添加，搜索pattaya25。",
   },
 };
 
@@ -153,12 +153,6 @@ export function MessengerInquiryButtons({
           {notice}
         </p>
       )}
-      <p className="text-[11px] leading-relaxed text-zinc-500">
-        KakaoTalk <span className="select-all font-semibold">{KAKAO_ID}</span>
-        {" · "}LINE <span className="select-all font-semibold">{LINE_ID}</span>
-        {" · "}WhatsApp{" "}
-        <span className="select-all font-semibold">{WHATSAPP_ID}</span>
-      </p>
     </div>
   );
 }
