@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { DICTIONARIES, type Locale } from "@/lib/i18n";
 import { VENUE_MODE_COPY } from "@/lib/venue-ui-copy";
+import { trackEvent } from "@/lib/analytics";
 import { supabase } from "@/lib/supabase";
 import type { Venue } from "@/lib/types";
 
@@ -29,12 +30,19 @@ export function DirectPromoSidebarBox({
     : null;
 
   const trackClick = (channel: "maps" | "phone") => {
+    trackEvent("contact_click", {
+      channel,
+      venue_slug: venue.slug,
+      venue_category: venue.category,
+      locale,
+    });
+    // supabase 쿼리는 then()을 호출해야 실제로 전송된다.
     void supabase.from("affiliate_clicks").insert({
       venue_id: venue.id,
       locale,
       channel,
       source_path: `/${locale}/places/${venue.slug}`,
-    });
+    }).then();
   };
 
   return (

@@ -8,6 +8,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { DICTIONARIES, pickLocalized, type Locale } from "@/lib/i18n";
+import { trackEvent } from "@/lib/analytics";
 import { supabase } from "@/lib/supabase";
 import { MessengerInquiryButtons } from "@/components/MessengerInquiryButtons";
 import type { Venue } from "@/lib/types";
@@ -57,18 +58,30 @@ export function BookingConciergeBox({
   const trackClick = (
     channel: "affiliate" | "line" | "whatsapp" | "kakao" | "maps"
   ) => {
+    trackEvent("contact_click", {
+      channel,
+      venue_slug: venue.slug,
+      venue_category: venue.category,
+      locale,
+    });
+    // supabase 쿼리는 then()을 호출해야 실제로 전송된다.
     void supabase.from("affiliate_clicks").insert({
       venue_id: venue.id,
       locale,
       channel,
       source_path: `/${locale}/places/${venue.slug}`,
-    });
+    }).then();
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
     setErrorMsg(null);
+    trackEvent("booking_submit_click", {
+      venue_slug: venue.slug,
+      venue_category: venue.category,
+      locale,
+    });
 
     const courseLabel = selectedCourse
       ? pickLocalized(selectedCourse.label, locale)
@@ -120,18 +133,14 @@ export function BookingConciergeBox({
     });
 
     // Track booking conversion in Google Analytics (GA4)
-    if (typeof window !== "undefined") {
-      const gtag = (window as Window & { gtag?: (...args: unknown[]) => void })
-        .gtag;
-      gtag?.("event", "generate_lead", {
-        venue_slug: venue.slug,
-        venue_category: venue.category,
-        locale,
-        party_size: payload.party_size,
-        value: payload.estimated_total_thb ?? 0,
-        currency: "THB",
-      });
-    }
+    trackEvent("generate_lead", {
+      venue_slug: venue.slug,
+      venue_category: venue.category,
+      locale,
+      party_size: payload.party_size,
+      value: payload.estimated_total_thb ?? 0,
+      currency: "THB",
+    });
 
     setSubmitting(false);
     setSubmitted(true);
