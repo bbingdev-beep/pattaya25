@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { DICTIONARIES, pickLocalized, type Locale } from "@/lib/i18n";
 import { supabase } from "@/lib/supabase";
+import { MessengerInquiryButtons } from "@/components/MessengerInquiryButtons";
 import type { Venue } from "@/lib/types";
 
 export function BookingConciergeBox({
@@ -65,7 +66,10 @@ export function BookingConciergeBox({
     });
   };
 
+  // 풀빌라는 pattaya25 공식 메신저 버튼을 항상 노출한다.
+  const isPoolVilla = venue.category === "pool-villa";
   const showMessengers =
+    !isPoolVilla &&
     process.env.NEXT_PUBLIC_ENABLE_CONCIERGE_MESSENGERS === "true";
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -179,6 +183,14 @@ export function BookingConciergeBox({
           {dict.venue.bookSpecial}
           <ExternalLink className="h-4 w-4" />
         </a>
+      )}
+
+      {isPoolVilla && (
+        <MessengerInquiryButtons
+          locale={locale}
+          venueName={venueName}
+          onClick={trackClick}
+        />
       )}
 
       {/* Instant Messenger Quick Buttons (hidden until business phone is ready) */}
