@@ -27,6 +27,7 @@ const CATEGORIES = [
   "nightlife",
   "beach-club",
   "activity",
+  "rental",
 ] as const;
 
 const AREAS = [
@@ -36,6 +37,7 @@ const AREAS = [
   "pratumnak",
   "north-pattaya",
   "jomtien",
+  "koh-larn",
 ] as const;
 
 export function VenueFormModal({

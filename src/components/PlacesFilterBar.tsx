@@ -12,6 +12,7 @@ const AREA_KEYS = [
   "pratumnak",
   "north-pattaya",
   "jomtien",
+  "koh-larn",
 ] as const;
 
 const CATEGORY_KEYS = [
@@ -30,6 +31,7 @@ const CATEGORY_KEYS = [
   "nightlife",
   "beach-club",
   "activity",
+  "rental",
 ] as const;
 
 export function PlacesFilterBar({

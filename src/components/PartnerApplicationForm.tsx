@@ -20,6 +20,7 @@ const CATEGORY_OPTIONS = [
   "nightlife",
   "beach-club",
   "activity",
+  "rental",
 ] as const;
 
 const AREA_OPTIONS = [
@@ -29,6 +30,7 @@ const AREA_OPTIONS = [
   "pratumnak",
   "north-pattaya",
   "jomtien",
+  "koh-larn",
 ] as const;
 
 export function PartnerApplicationForm({ locale }: { locale: Locale }) {

@@ -33,14 +33,16 @@ export interface Venue {
     | "rooftop"
     | "nightlife"
     | "beach-club"
-    | "activity";
+    | "activity"
+    | "rental";
   area:
     | "walking-street"
     | "central-pattaya"
     | "jomtien"
     | "naklua"
     | "pratumnak"
-    | "north-pattaya";
+    | "north-pattaya"
+    | "koh-larn";
   time_of_day: "day" | "night" | "both";
   name: LocalizedText;
   tagline: LocalizedText;

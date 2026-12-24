@@ -112,6 +112,7 @@ export default async function HomePage({
                     "spa",
                     "beach-club",
                     "activity",
+                    "rental",
                     "rooftop",
                     "nightlife",
                     "ktv",
