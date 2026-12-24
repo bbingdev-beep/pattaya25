@@ -1,51 +1,40 @@
 "use client";
 
-import { useState } from "react";
 import type { Locale } from "@/lib/i18n";
 
 /** pattaya25 공식 문의 계정 */
-const KAKAO_ID = "pattaya25";
+const KAKAO_CHAT_URL = "https://pf.kakao.com/_rxcVkX/chat";
 const LINE_ID = "pattaya00025";
 const WHATSAPP_ID = "pattaya25";
 
 const TEXT: Record<
   Locale,
-  { title: string; kakao: string; line: string; copied: string; failed: string }
+  { title: string; kakao: string; line: string }
 > = {
   ko: {
     title: "메신저로 예약 문의",
     kakao: "카카오톡",
     line: "라인",
-    copied: "카카오톡 ID를 복사했습니다. 카카오톡 → 친구 추가 → ID로 추가에 붙여넣어 주세요.",
-    failed: "카카오톡 → 친구 추가 → ID로 추가에서 pattaya25를 검색해 주세요.",
   },
   en: {
     title: "Ask about booking by messenger",
     kakao: "KakaoTalk",
     line: "LINE",
-    copied: "KakaoTalk ID copied. In KakaoTalk, choose Add Friend → Add by ID and paste it.",
-    failed: "In KakaoTalk, choose Add Friend → Add by ID and search pattaya25.",
   },
   th: {
     title: "สอบถามการจองผ่านแชท",
     kakao: "KakaoTalk",
     line: "LINE",
-    copied: "คัดลอก KakaoTalk ID แล้ว เปิด KakaoTalk → เพิ่มเพื่อน → เพิ่มด้วย ID แล้ววาง",
-    failed: "เปิด KakaoTalk → เพิ่มเพื่อน → เพิ่มด้วย ID แล้วค้นหา pattaya25",
   },
   ja: {
     title: "メッセンジャーで予約のお問い合わせ",
     kakao: "カカオトーク",
     line: "LINE",
-    copied: "カカオトークIDをコピーしました。友だち追加 → ID検索に貼り付けてください。",
-    failed: "カカオトークの友だち追加 → ID検索でpattaya25を検索してください。",
   },
   zh: {
     title: "通过聊天软件咨询预订",
     kakao: "KakaoTalk",
     line: "LINE",
-    copied: "已复制KakaoTalk ID。请在KakaoTalk中选择添加好友 → 按ID添加并粘贴。",
-    failed: "请在KakaoTalk中选择添加好友 → 按ID添加，搜索pattaya25。",
   },
 };
 
@@ -62,21 +51,9 @@ export function MessengerInquiryButtons({
   onClick: (channel: "kakao" | "line" | "whatsapp") => void;
 }) {
   const t = TEXT[locale];
-  const [notice, setNotice] = useState<string | null>(null);
   const whatsappText = encodeURIComponent(
     `[pattaya25] Hi! I'd like to book ${venueName}.`
   );
-
-  // 카카오톡은 개인 ID로 바로 여는 링크가 없어 ID를 복사해 안내한다.
-  const handleKakao = async () => {
-    onClick("kakao");
-    try {
-      await navigator.clipboard.writeText(KAKAO_ID);
-      setNotice(t.copied);
-    } catch {
-      setNotice(t.failed);
-    }
-  };
 
   return (
     <div className="space-y-2.5 border-y border-zinc-100 py-4">
@@ -84,9 +61,11 @@ export function MessengerInquiryButtons({
         {t.title}
       </p>
       <div className="grid grid-cols-3 gap-2">
-        <button
-          type="button"
-          onClick={handleKakao}
+        <a
+          href={KAKAO_CHAT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => onClick("kakao")}
           className={`${BUTTON} border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100`}
         >
           <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden="true">
@@ -97,7 +76,7 @@ export function MessengerInquiryButtons({
             />
           </svg>
           {t.kakao}
-        </button>
+        </a>
         <a
           href={`https://line.me/ti/p/~${LINE_ID}`}
           target="_blank"
@@ -148,11 +127,6 @@ export function MessengerInquiryButtons({
           WhatsApp
         </a>
       </div>
-      {notice && (
-        <p role="status" className="text-xs leading-relaxed text-zinc-700">
-          {notice}
-        </p>
-      )}
     </div>
   );
 }
