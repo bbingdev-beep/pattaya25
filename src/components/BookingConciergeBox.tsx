@@ -4,7 +4,6 @@ import { useState } from "react";
 import {
   CheckCircle2,
   ExternalLink,
-  MessageCircle,
   Send,
   Sparkles,
 } from "lucide-react";
@@ -65,12 +64,6 @@ export function BookingConciergeBox({
       source_path: `/${locale}/places/${venue.slug}`,
     });
   };
-
-  // 풀빌라는 pattaya25 공식 메신저 버튼을 항상 노출한다.
-  const isPoolVilla = venue.category === "pool-villa";
-  const showMessengers =
-    !isPoolVilla &&
-    process.env.NEXT_PUBLIC_ENABLE_CONCIERGE_MESSENGERS === "true";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -144,10 +137,6 @@ export function BookingConciergeBox({
     setSubmitted(true);
   };
 
-  const whatsappText = encodeURIComponent(
-    `[pattaya25 VIP] Hi! I'd like to book ${venueName}.`
-  );
-
   return (
     <div className="space-y-6 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm sm:p-6 lg:sticky lg:top-24">
       {/* Header & VIP Promo */}
@@ -185,64 +174,12 @@ export function BookingConciergeBox({
         </a>
       )}
 
-      {isPoolVilla && (
-        <MessengerInquiryButtons
-          locale={locale}
-          venueName={venueName}
-          onClick={trackClick}
-        />
-      )}
-
-      {/* Instant Messenger Quick Buttons (hidden until business phone is ready) */}
-      {showMessengers && (
-        <div className="space-y-2.5 border-y border-zinc-100 py-4">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-            {dict.venue.instantMessenger}
-          </p>
-          <div className="grid grid-cols-3 gap-2">
-            {venue.line_id && (
-              <a
-                href={
-                  venue.line_id.startsWith("http")
-                    ? venue.line_id
-                    : `https://line.me/ti/p/~${venue.line_id.replace(/^@/, "")}`
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackClick("line")}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-[#06c755]/30 bg-[#06c755]/10 py-2.5 text-xs font-bold text-[#059640] transition hover:bg-[#06c755]/20"
-              >
-                <MessageCircle className="h-3.5 w-3.5" />
-                LINE
-              </a>
-            )}
-            {venue.whatsapp_number && (
-              <a
-                href={`https://wa.me/${venue.whatsapp_number}?text=${whatsappText}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackClick("whatsapp")}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 py-2.5 text-xs font-bold text-emerald-700 transition hover:bg-emerald-100"
-              >
-                <MessageCircle className="h-3.5 w-3.5" />
-                WhatsApp
-              </a>
-            )}
-            {venue.kakao_channel_url && (
-              <a
-                href={venue.kakao_channel_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackClick("kakao")}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 py-2.5 text-xs font-bold text-amber-900 transition hover:bg-amber-100"
-              >
-                <MessageCircle className="h-3.5 w-3.5" />
-                Kakao
-              </a>
-            )}
-          </div>
-        </div>
-      )}
+      {/* 예약 폼이 있는 모든 업체에 pattaya25 공식 메신저 버튼 노출 */}
+      <MessengerInquiryButtons
+        locale={locale}
+        venueName={venueName}
+        onClick={trackClick}
+      />
 
       {/* Booking Inquiry Form -> Supabase booking_inquiries */}
       {submitted ? (
