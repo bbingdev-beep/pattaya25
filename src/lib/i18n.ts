@@ -309,7 +309,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       bookNow: "VIP 예약 컨시어지",
     },
     hero: {
-      eyebrow: "PATTAYA LOCAL MAGAZINE · 5개 국어 큐레이션",
+      eyebrow: "PATTAYA LOCAL MAGAZINE",
       titleLine1: "낮의 바다부터 밤의 라운지까지,",
       titleLine2: "현지 에디터가 고른 파타야",
       subtitle:
@@ -464,7 +464,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       bookNow: "จอง VIP",
     },
     hero: {
-      eyebrow: "PATTAYA LOCAL MAGAZINE · นิตยสารโลคอล 4 ภาษา",
+      eyebrow: "PATTAYA LOCAL MAGAZINE",
       titleLine1: "จากทะเลตอนเช้า",
       titleLine2: "ถึงเลาจน์ยามค่ำคืนของพัทยา",
       subtitle:
@@ -618,7 +618,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       bookNow: "VIP予約コンシェルジュ",
     },
     hero: {
-      eyebrow: "PATTAYA LOCAL MAGAZINE · 5言語ローカルガイド",
+      eyebrow: "PATTAYA LOCAL MAGAZINE",
       titleLine1: "朝の海から、",
       titleLine2: "夜のスカイラインまで",
       subtitle:
@@ -772,7 +772,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       bookNow: "VIP 礼宾预订",
     },
     hero: {
-      eyebrow: "PATTAYA LOCAL MAGAZINE · 四语本地生活杂志",
+      eyebrow: "PATTAYA LOCAL MAGAZINE",
       titleLine1: "从白昼翡翠海",
       titleLine2: "到夜晚霓虹天际线",
       subtitle:
