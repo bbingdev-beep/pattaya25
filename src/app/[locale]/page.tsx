@@ -185,7 +185,7 @@ export default async function HomePage({
               </div>
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-2">
+            <div className="grid auto-rows-fr gap-6 lg:grid-cols-2">
               {otherArticles.map((article) => (
                 <ArticleCard key={article.id} article={article} locale={loc} />
               ))}

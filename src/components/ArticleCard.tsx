@@ -75,7 +75,7 @@ export function ArticleCard({
         <img
           src={article.cover_image_url}
           alt={title}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </div>
 
