@@ -3,7 +3,7 @@
 import type { Locale } from "@/lib/i18n";
 
 /** pattaya25 공식 문의 계정 */
-const KAKAO_CHAT_URL = "https://pf.kakao.com/_rxcVkX/chat";
+const KAKAO_CHAT_URL = "https://open.kakao.com/o/sIzGa42i";
 const LINE_ID = "pattaya00025";
 const WHATSAPP_ID = "pattaya25";
 
