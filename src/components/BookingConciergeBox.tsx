@@ -148,13 +148,9 @@ export function BookingConciergeBox({
 
   return (
     <div className="space-y-6 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm sm:p-6 lg:sticky lg:top-24">
-      {/* Header & VIP Promo */}
+      {/* Header & Promo */}
       <div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fdf2f0] px-3 py-1 text-xs font-semibold text-[#c03e26]">
-          <Sparkles className="h-3.5 w-3.5" />
-          {dict.venue.vipPartner}
-        </span>
-        <h2 className="mt-3 text-xl font-bold text-zinc-900">
+        <h2 className="text-xl font-bold text-zinc-900">
           {dict.booking.title}
         </h2>
         <p className="mt-1 text-xs leading-relaxed text-zinc-500">
