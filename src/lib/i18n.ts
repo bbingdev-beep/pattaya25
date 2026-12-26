@@ -250,7 +250,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       submit: "Send Booking Request",
       submitting: "Sending...",
       successTitle: "Booking Request Received!",
-      successBody: "Our Pattaya concierge will message you shortly to confirm your VIP benefit and reservation.",
+      successBody: "Our Pattaya concierge will message you shortly to confirm your reservation.",
       errorMessage: "Could not submit your request. Please try again or contact us via messenger.",
     },
     partner: {
@@ -404,7 +404,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       submit: "무료 예약 신청 보내기",
       submitting: "접수 중...",
       successTitle: "예약 신청이 접수되었습니다!",
-      successBody: "입력하신 메신저로 pattaya25 컨시어지가 곧 연락드려 예약 및 특전 바우처를 확정해 드립니다.",
+      successBody: "입력하신 메신저로 pattaya25 컨시어지가 곧 연락드려 예약을 확정해 드립니다.",
       errorMessage: "접수 중 오류가 발생했습니다. 잠시 후 다시 시도하거나 메신저로 바로 문의해 주세요.",
     },
     partner: {
@@ -864,7 +864,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       submit: "免费提交预订申请",
       submitting: "提交中...",
       successTitle: "预订申请已收到！",
-      successBody: "pattaya25 本地礼宾将尽快联系您确认预约及专属优惠凭证。",
+      successBody: "pattaya25 本地礼宾将尽快联系您确认预约。",
       errorMessage: "提交失败，请稍后重试或直接通过即时通讯联系我们。",
     },
     partner: {
