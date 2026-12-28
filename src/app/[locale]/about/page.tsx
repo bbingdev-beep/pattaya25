@@ -54,7 +54,7 @@ export default async function AboutPage({
               방문 정보를 안내하는 것을 목표로 합니다.
             </p>
             <p className="text-xs text-zinc-500">
-              제휴·취재·콘텐츠 문의: contact@pattaya25.com
+              제휴·취재·콘텐츠 문의: pattaya00025@gmail.com
             </p>
           </>
         ) : (
@@ -71,7 +71,7 @@ export default async function AboutPage({
               venues.
             </p>
             <p className="text-xs text-zinc-500">
-              Editorial & Partnership Inquiries: contact@pattaya25.com
+              Editorial & Partnership Inquiries: pattaya00025@gmail.com
             </p>
           </>
         )}

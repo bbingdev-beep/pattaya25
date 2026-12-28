@@ -64,8 +64,8 @@ export default async function PrivacyPage({
         </h2>
         <p>
           {isKo
-            ? "개인정보 열람·삭제 요청 및 문의: contact@pattaya25.com"
-            : "For data access or deletion requests, email: contact@pattaya25.com"}
+            ? "개인정보 열람·삭제 요청 및 문의: pattaya00025@gmail.com"
+            : "For data access or deletion requests, email: pattaya00025@gmail.com"}
         </p>
       </div>
     </div>
