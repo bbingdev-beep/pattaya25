@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { LOCALES, type Locale } from "@/lib/i18n";
 import { CATEGORY_PAGES } from "@/lib/category-pages";
+import { POPULAR_POOL_VILLAS_PATH } from "@/lib/popular-pool-villas";
 import { SITE_URL } from "@/lib/seo";
 import { supabase } from "@/lib/supabase";
 
@@ -51,6 +52,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     );
   }
+
+  // Korean-only landing page
+  entries.push({
+    url: `${SITE_URL}/ko${POPULAR_POOL_VILLAS_PATH}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  });
 
   // Dynamic published articles & venues filtered by their visible_locales
   const [articlesRes, venuesRes] = await Promise.all([

@@ -11,6 +11,10 @@ import {
 } from "@/lib/i18n";
 import { CATEGORY_PAGES, hasCategoryPage } from "@/lib/category-pages";
 import { siteMediaUrl } from "@/lib/media";
+import {
+  POPULAR_POOL_VILLAS,
+  POPULAR_POOL_VILLAS_PATH,
+} from "@/lib/popular-pool-villas";
 import { buildAlternates, SITE_URL } from "@/lib/seo";
 import {
   getArticlesBySlugs,
@@ -155,6 +159,15 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
           <p className="mt-4 whitespace-pre-line text-base leading-8 text-zinc-700">
             {copy.intro}
           </p>
+        )}
+
+        {loc === "ko" && category === "pool-villa" && (
+          <Link
+            href={`/${loc}${POPULAR_POOL_VILLAS_PATH}`}
+            className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#c03e26] underline underline-offset-4"
+          >
+            {POPULAR_POOL_VILLAS.title}
+          </Link>
         )}
 
         {areaCounts.length > 1 && (
