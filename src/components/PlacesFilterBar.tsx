@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
+import { categoryHref } from "@/lib/category-pages";
 import { DICTIONARIES, type Locale } from "@/lib/i18n";
 
 const AREA_KEYS = [
@@ -36,19 +37,23 @@ const CATEGORY_KEYS = [
 export function PlacesFilterBar({
   locale,
   totalCount,
+  category,
 }: {
   locale: Locale;
   totalCount: number;
+  /** Set on a category page, where the category is in the path. */
+  category?: string;
 }) {
   const dict = DICTIONARIES[locale];
   const router = useRouter();
   const searchParams = useSearchParams();
 
   const currentArea = searchParams.get("area") ?? "all";
-  const currentCategory = searchParams.get("category") ?? "all";
+  const currentCategory = category ?? searchParams.get("category") ?? "all";
 
   const updateFilter = (key: string, value: string | null) => {
     const params = new URLSearchParams(searchParams.toString());
+    if (category) params.set("category", category);
     params.delete("page");
     // 화면에 없는 필터(메뉴 링크의 ?time=night 등)가 남아 결과를 가리지 않게 지운다
     params.delete("time");
@@ -57,6 +62,11 @@ export function PlacesFilterBar({
       params.delete(key);
     } else {
       params.set(key, value);
+    }
+    const nextCategory = params.get("category");
+    if (nextCategory && !params.get("area")) {
+      router.push(categoryHref(locale, nextCategory));
+      return;
     }
     const qs = params.toString();
     router.push(`/${locale}/places${qs ? `?${qs}` : ""}`);

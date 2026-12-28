@@ -7,6 +7,7 @@ import {
   pickLocalized,
   type Locale,
 } from "@/lib/i18n";
+import { categoryHref } from "@/lib/category-pages";
 import { buildAlternates } from "@/lib/seo";
 import { getPublishedArticles, getPublishedVenues } from "@/lib/queries";
 import { ArticleCard } from "@/components/ArticleCard";
@@ -120,7 +121,7 @@ export default async function HomePage({
                 ).map((cat) => (
                   <Link
                     key={cat}
-                    href={`/${loc}/places?category=${cat}`}
+                    href={categoryHref(loc, cat)}
                     className="rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-700 transition hover:border-[#d94e34] hover:text-[#d94e34]"
                   >
                     {dict.categories[cat]}

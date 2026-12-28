@@ -1,5 +1,5 @@
 import { supabase } from "./supabase";
-import type { Locale } from "./i18n";
+import { LOCALES, type Locale } from "./i18n";
 import type { Article, Venue } from "./types";
 
 export async function getPublishedArticles(locale: Locale): Promise<Article[]> {
@@ -209,4 +209,66 @@ export async function getArticlesForVenue(
 
   if (error) return [];
   return (data ?? []) as Article[];
+}
+
+export async function getArticlesBySlugs(
+  slugs: string[],
+  locale: Locale
+): Promise<Article[]> {
+  if (slugs.length === 0) return [];
+  const { data, error } = await supabase
+    .from("articles")
+    .select("*")
+    .in("slug", slugs)
+    .eq("status", "published")
+    .contains("visible_locales", [locale]);
+
+  if (error) {
+    console.error("Failed to fetch articles by slugs:", error.message);
+    return [];
+  }
+  // Keep the order the caller asked for.
+  return ((data ?? []) as Article[]).sort(
+    (a, b) => slugs.indexOf(a.slug) - slugs.indexOf(b.slug)
+  );
+}
+
+export async function getVenueAreaCounts(
+  locale: Locale,
+  category: string
+): Promise<{ area: string; count: number }[]> {
+  const { data, error } = await supabase
+    .from("venues")
+    .select("area")
+    .eq("status", "published")
+    .eq("category", category)
+    .contains("visible_locales", [locale]);
+
+  if (error) {
+    console.error("Failed to fetch area counts:", error.message);
+    return [];
+  }
+  const counts = new Map<string, number>();
+  for (const { area } of data ?? []) {
+    counts.set(area, (counts.get(area) ?? 0) + 1);
+  }
+  return [...counts]
+    .map(([area, count]) => ({ area, count }))
+    .sort((a, b) => b.count - a.count);
+}
+
+/** Languages in which a category has at least one published venue. */
+export async function getCategoryLocales(category: string): Promise<Locale[]> {
+  const { data, error } = await supabase
+    .from("venues")
+    .select("visible_locales")
+    .eq("status", "published")
+    .eq("category", category);
+
+  if (error) {
+    console.error("Failed to fetch category locales:", error.message);
+    return [...LOCALES];
+  }
+  const found = new Set((data ?? []).flatMap((v) => v.visible_locales ?? []));
+  return LOCALES.filter((loc) => found.has(loc));
 }

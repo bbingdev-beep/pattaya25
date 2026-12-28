@@ -14,6 +14,7 @@ import {
   pickLocalized,
   type Locale,
 } from "@/lib/i18n";
+import { categoryHref } from "@/lib/category-pages";
 import { buildAlternates, SITE_URL } from "@/lib/seo";
 import { VENUE_MODE_COPY } from "@/lib/venue-ui-copy";
 import { getArticlesForVenue, getVenueBySlug } from "@/lib/queries";
@@ -124,9 +125,12 @@ export default async function VenueDetailPage({
 
             <div className="p-6 sm:p-8">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="font-bold uppercase tracking-wider text-[#d94e34]">
+                <Link
+                  href={categoryHref(loc, venue.category)}
+                  className="font-bold uppercase tracking-wider text-[#d94e34] hover:underline"
+                >
                   {dict.categories[venue.category] ?? venue.category}
-                </span>
+                </Link>
                 <span className="text-zinc-300">·</span>
                 <span className="font-medium text-zinc-600">
                   {dict.areas[venue.area] ?? venue.area}

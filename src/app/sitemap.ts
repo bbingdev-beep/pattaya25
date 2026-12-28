@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { LOCALES, type Locale } from "@/lib/i18n";
+import { CATEGORY_PAGES } from "@/lib/category-pages";
 import { SITE_URL } from "@/lib/seo";
 import { supabase } from "@/lib/supabase";
 
@@ -59,7 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .eq("status", "published"),
     supabase
       .from("venues")
-      .select("slug, visible_locales, updated_at")
+      .select("slug, category, visible_locales, updated_at")
       .eq("status", "published"),
   ]);
 
@@ -71,6 +72,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: art.updated_at ? new Date(art.updated_at) : now,
         changeFrequency: "weekly",
         priority: 0.85,
+      });
+    }
+  }
+
+  // Category pages, only in languages where the category has venues
+  for (const category of Object.keys(CATEGORY_PAGES)) {
+    const inCategory = (venuesRes.data ?? []).filter(
+      (v) => v.category === category
+    );
+    for (const locale of LOCALES) {
+      const visible = inCategory.filter((v) =>
+        ((v.visible_locales ?? LOCALES) as Locale[]).includes(locale)
+      );
+      if (visible.length === 0) continue;
+      const latest = Math.max(
+        ...visible.map((v) => new Date(v.updated_at ?? now).getTime())
+      );
+      entries.push({
+        url: `${SITE_URL}/${locale}/places/category/${category}`,
+        lastModified: new Date(latest),
+        changeFrequency: "weekly",
+        priority: 0.9,
       });
     }
   }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { hasCategoryPage } from "@/lib/category-pages";
 import { buildAlternates } from "@/lib/seo";
 import { Suspense } from "react";
 import { DICTIONARIES, isValidLocale, type Locale } from "@/lib/i18n";
@@ -59,6 +60,21 @@ export default async function PlacesDirectoryPage({
 
   const sp = await searchParams;
   const requestedPage = Number(sp.page ?? "1") || 1;
+
+  // A category on its own has a dedicated page; send old filter links there.
+  if (
+    sp.category &&
+    hasCategoryPage(sp.category) &&
+    !sp.area &&
+    !sp.time &&
+    !sp.partner
+  ) {
+    permanentRedirect(
+      `/${loc}/places/category/${sp.category}${
+        requestedPage > 1 ? `?page=${requestedPage}` : ""
+      }`
+    );
+  }
 
   const { venues, totalCount, page, totalPages } = await getPublishedVenuesPage(
     loc,
