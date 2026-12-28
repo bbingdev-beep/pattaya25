@@ -22,6 +22,11 @@ export function buildAlternates(
     languages[LOCALE_META[loc].htmlLang] = `${SITE_URL}/${loc}${cleanPath}`;
   }
 
+  const fallback = allowedLocales.includes("en") ? "en" : allowedLocales[0];
+  if (fallback) {
+    languages["x-default"] = `${SITE_URL}/${fallback}${cleanPath}`;
+  }
+
   return {
     canonical: `${SITE_URL}/${locale}${cleanPath}`,
     languages,

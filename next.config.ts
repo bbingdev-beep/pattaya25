@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // "/" has no page of its own; send it to the default language.
+  async redirects() {
+    return [{ source: "/", destination: "/ko", permanent: false }];
+  },
   async headers() {
     if (allowIndexing) return [];
     return [

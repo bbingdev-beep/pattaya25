@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
-import "./globals.css";
+import "@/app/globals.css";
 
 const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING !== "false";
 
-export const metadata: Metadata = {
+export const siteMetadata: Metadata = {
   title: "pattaya25 — Pattaya Local Magazine & VIP Booking Guide",
   description:
     "Pattaya's 5-language local magazine and concierge booking platform. Discover curated beaches, rooftops, local Naklua seafood, spas, and yachts.",
@@ -19,15 +19,17 @@ export const metadata: Metadata = {
       }),
 };
 
-export default function RootLayout({
+export function RootDocument({
+  lang,
   children,
 }: {
+  lang: string;
   children: React.ReactNode;
 }) {
   const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
 
   return (
-    <html lang="ko">
+    <html lang={lang}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
