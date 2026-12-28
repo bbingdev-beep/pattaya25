@@ -71,6 +71,10 @@ export interface Dictionary {
     partnerOnly: string;
     resultsCount: string;
     noResults: string;
+    searchLabel: string;
+    searchButton: string;
+    searchClear: string;
+    searchNoResults: string;
   };
   areas: Record<string, string>;
   categories: Record<string, string>;
@@ -189,6 +193,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       partnerOnly: "VIP Partner Deals Only",
       resultsCount: "venues",
       noResults: "No venues match your filters. Try clearing one of the filters.",
+      searchLabel: "Search by venue name",
+      searchButton: "Search",
+      searchClear: "Clear search",
+      searchNoResults: "No venue named “{q}” was found. Try a shorter part of the name.",
     },
     areas: {
       "walking-street": "Walking Street",
@@ -346,6 +354,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       partnerOnly: "pattaya25 특가 제휴만",
       resultsCount: "개 매장",
       noResults: "선택한 조건에 맞는 매장이 없습니다. 필터를 조정해 보세요.",
+      searchLabel: "매장 이름으로 검색",
+      searchButton: "검색",
+      searchClear: "검색어 지우기",
+      searchNoResults: "“{q}” 이름의 매장을 찾지 못했습니다. 이름의 일부만 짧게 입력해 보세요.",
     },
     areas: {
       "walking-street": "워킹스트리트",
@@ -503,6 +515,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       partnerOnly: "เฉพาะร้านดีลพิเศษ VIP",
       resultsCount: "ร้าน",
       noResults: "ไม่พบร้านที่ตรงกับเงื่อนไข ลองปรับตัวกรองอีกครั้ง",
+      searchLabel: "ค้นหาจากชื่อร้าน",
+      searchButton: "ค้นหา",
+      searchClear: "ล้างคำค้นหา",
+      searchNoResults: "ไม่พบร้านชื่อ “{q}” ลองพิมพ์ชื่อบางส่วนให้สั้นลง",
     },
     areas: {
       "walking-street": "วอล์กกิ้งสตรีท",
@@ -659,6 +675,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       partnerOnly: "pattaya25限定特典ありのみ",
       resultsCount: "件のスポット",
       noResults: "条件に合うスポットが見つかりません。フィルターを変更してみてください。",
+      searchLabel: "店名で検索",
+      searchButton: "検索",
+      searchClear: "検索をクリア",
+      searchNoResults: "「{q}」という店名は見つかりませんでした。名前の一部だけで試してみてください。",
     },
     areas: {
       "walking-street": "ウォーキングストリート",
@@ -815,6 +835,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       partnerOnly: "仅看 pattaya25 专属特惠",
       resultsCount: "家商户",
       noResults: "暂无符合条件的商户，请尝试调整筛选条件。",
+      searchLabel: "按店名搜索",
+      searchButton: "搜索",
+      searchClear: "清除搜索",
+      searchNoResults: "没有找到名为“{q}”的商户，请尝试只输入店名的一部分。",
     },
     areas: {
       "walking-street": "步行街",

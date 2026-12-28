@@ -79,6 +79,25 @@ export async function getPublishedVenues(
   return (data ?? []) as Venue[];
 }
 
+/** Lower case, without the spaces and punctuation people type differently. */
+function normalizeName(text: string): string {
+  return text
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, "");
+}
+
+/** True when every typed word is part of the venue's name in some language. */
+function matchesName(
+  venue: { slug: string; name: unknown },
+  words: string[]
+): boolean {
+  const names = [venue.slug, ...Object.values(venue.name ?? {})]
+    .map((n) => normalizeName(String(n)))
+    .join("|");
+  return words.every((word) => names.includes(word));
+}
+
 export async function getPublishedVenuesPage(
   locale: Locale,
   filters?: {
@@ -86,6 +105,8 @@ export async function getPublishedVenuesPage(
     category?: string;
     time?: string;
     partnerOnly?: boolean;
+    /** Part of a venue name, in any of the site's languages. */
+    search?: string;
   },
   page = 1,
   pageSize = 12
@@ -99,17 +120,25 @@ export async function getPublishedVenuesPage(
   const from = (safePage - 1) * pageSize;
   const to = from + pageSize - 1;
 
+  const words = (filters?.search ?? "")
+    .slice(0, 80)
+    .split(/\s+/)
+    .map(normalizeName)
+    .filter(Boolean);
+
   let query = supabase
     .from("venues")
-    .select("*", { count: "exact" })
+    .select(words.length ? "id, slug, name" : "*", { count: "exact" })
     .eq("status", "published")
     .contains("visible_locales", [locale])
     .order("is_featured", { ascending: false })
     .order("rating", { ascending: false })
     .order("created_at", { ascending: false })
     // Unique tie-breaker: without it a venue can fall between two pages.
-    .order("id")
-    .range(from, to);
+    .order("id");
+  // Names are compared here rather than in the database, so that "시와카페"
+  // also finds "시와 카페". One request returns at most 1,000 venues.
+  if (!words.length) query = query.range(from, to);
 
   if (filters?.area && filters.area !== "all") {
     query = query.eq("area", filters.area);
@@ -134,10 +163,35 @@ export async function getPublishedVenuesPage(
     return { venues: [], totalCount: 0, page: 1, totalPages: 1 };
   }
 
+  if (words.length) {
+    const rows = (data ?? []) as unknown as Pick<
+      Venue,
+      "id" | "slug" | "name"
+    >[];
+    const ids = rows.filter((v) => matchesName(v, words)).map((v) => v.id);
+    const totalPages = Math.max(1, Math.ceil(ids.length / pageSize));
+    const current = Math.min(safePage, totalPages);
+    const pageIds = ids.slice((current - 1) * pageSize, current * pageSize);
+    let venues: Venue[] = [];
+    if (pageIds.length) {
+      const { data: full, error: fullError } = await supabase
+        .from("venues")
+        .select("*")
+        .in("id", pageIds);
+      if (fullError) {
+        console.error("Failed to fetch found venues:", fullError.message);
+      }
+      venues = ((full ?? []) as Venue[]).sort(
+        (a, b) => pageIds.indexOf(a.id) - pageIds.indexOf(b.id)
+      );
+    }
+    return { venues, totalCount: ids.length, page: current, totalPages };
+  }
+
   const totalCount = count ?? 0;
   const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
   return {
-    venues: (data ?? []) as Venue[],
+    venues: (data ?? []) as unknown as Venue[],
     totalCount,
     page: Math.min(safePage, totalPages),
     totalPages,

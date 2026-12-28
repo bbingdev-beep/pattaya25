@@ -18,12 +18,12 @@ export async function generateMetadata({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ page?: string; area?: string; category?: string; time?: string; partner?: string }>;
+  searchParams: Promise<{ page?: string; area?: string; category?: string; time?: string; partner?: string; q?: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!isValidLocale(locale)) return {};
   const sp = await searchParams;
-  const filtered = sp.area || sp.category || sp.time || sp.partner;
+  const filtered = sp.area || sp.category || sp.time || sp.partner || sp.q;
   const pageNo = Number(sp.page ?? "1") || 1;
   const alternates = buildAlternates(locale as Locale, "/places");
   if (!filtered && pageNo > 1) {
@@ -51,6 +51,7 @@ export default async function PlacesDirectoryPage({
     time?: string;
     partner?: string;
     page?: string;
+    q?: string;
   }>;
 }) {
   const { locale } = await params;
@@ -59,6 +60,8 @@ export default async function PlacesDirectoryPage({
   const dict = DICTIONARIES[loc];
 
   const sp = await searchParams;
+  // A repeated ?q= arrives as an array.
+  const search = (Array.isArray(sp.q) ? sp.q[0] : (sp.q ?? "")).trim();
   const requestedPage = Number(sp.page ?? "1") || 1;
 
   // A category on its own has a dedicated page; send old filter links there.
@@ -67,7 +70,8 @@ export default async function PlacesDirectoryPage({
     hasCategoryPage(sp.category) &&
     !sp.area &&
     !sp.time &&
-    !sp.partner
+    !sp.partner &&
+    !search
   ) {
     permanentRedirect(
       `/${loc}/places/category/${sp.category}${
@@ -86,6 +90,7 @@ export default async function PlacesDirectoryPage({
           category: sp.category,
           time: sp.time,
           partnerOnly: sp.partner === "true",
+          search,
         },
         requestedPage,
         PAGE_SIZE
@@ -116,7 +121,9 @@ export default async function PlacesDirectoryPage({
 
       {venues.length === 0 ? (
         <div className="mt-10 rounded-2xl border border-zinc-200 bg-white p-12 text-center text-sm text-zinc-500">
-          {dict.filters.noResults}
+          {search
+            ? dict.filters.searchNoResults.replace("{q}", () => search)
+            : dict.filters.noResults}
         </div>
       ) : (
         <>
@@ -136,6 +143,7 @@ export default async function PlacesDirectoryPage({
               category: sp.category,
               time: sp.time,
               partner: sp.partner,
+              q: search || undefined,
             }}
           />
         </>
