@@ -10,6 +10,7 @@ import {
   type Locale,
 } from "@/lib/i18n";
 import { CATEGORY_PAGES, hasCategoryPage } from "@/lib/category-pages";
+import { siteMediaUrl } from "@/lib/media";
 import { buildAlternates, SITE_URL } from "@/lib/seo";
 import {
   getArticlesBySlugs,
@@ -67,7 +68,7 @@ export async function generateMetadata({
       title,
       description: copy.description,
       type: "website",
-      images: cover ? [cover] : [],
+      images: cover ? [siteMediaUrl(cover)] : [],
     },
   };
 }

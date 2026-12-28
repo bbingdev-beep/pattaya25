@@ -8,6 +8,7 @@ import {
   pickLocalized,
   type Locale,
 } from "@/lib/i18n";
+import { siteMediaUrl } from "@/lib/media";
 import { buildAlternates, SITE_URL } from "@/lib/seo";
 import { getArticleBySlug, getVenuesBySlugs } from "@/lib/queries";
 import { EmbeddedVenueCard } from "@/components/EmbeddedVenueCard";
@@ -43,7 +44,9 @@ export async function generateMetadata({
       title,
       description,
       type: "article",
-      images: article.cover_image_url ? [article.cover_image_url] : [],
+      images: article.cover_image_url
+        ? [siteMediaUrl(article.cover_image_url)]
+        : [],
     },
   };
 }
@@ -82,7 +85,7 @@ export default async function MagazineArticlePage({
     "@type": "Article",
     headline: title,
     description: pickLocalized(article.excerpt, loc) || subtitle,
-    image: article.cover_image_url,
+    image: article.cover_image_url && siteMediaUrl(article.cover_image_url),
     author: { "@type": "Person", name: article.author_name },
     publisher: { "@type": "Organization", name: "pattaya25" },
     datePublished: article.published_at,

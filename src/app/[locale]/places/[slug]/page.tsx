@@ -15,6 +15,7 @@ import {
   type Locale,
 } from "@/lib/i18n";
 import { categoryHref } from "@/lib/category-pages";
+import { siteMediaUrl } from "@/lib/media";
 import { buildAlternates, SITE_URL } from "@/lib/seo";
 import { VENUE_MODE_COPY } from "@/lib/venue-ui-copy";
 import { getArticlesForVenue, getVenueBySlug } from "@/lib/queries";
@@ -60,7 +61,9 @@ export async function generateMetadata({
     openGraph: {
       title: `${title} | pattaya25`,
       description,
-      images: venue.cover_image_url ? [venue.cover_image_url] : [],
+      images: venue.cover_image_url
+        ? [siteMediaUrl(venue.cover_image_url)]
+        : [],
     },
   };
 }
@@ -92,7 +95,7 @@ export default async function VenueDetailPage({
     "@type": "LocalBusiness",
     name,
     description,
-    image: venue.cover_image_url,
+    image: venue.cover_image_url && siteMediaUrl(venue.cover_image_url),
     address: venue.address,
     openingHours: venue.opening_hours,
     url: `${SITE_URL}/${loc}/places/${venue.slug}`,
