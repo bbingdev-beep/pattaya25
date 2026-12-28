@@ -10,6 +10,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
   // Static localized pages
+  // about/privacy/terms are written in Korean and English only.
+  for (const locale of ["ko", "en"] as const) {
+    entries.push(
+      ...["about", "privacy", "terms"].map((page) => ({
+        url: `${SITE_URL}/${locale}/${page}`,
+        lastModified: now,
+        changeFrequency: "yearly" as const,
+        priority: 0.2,
+      }))
+    );
+  }
+
   for (const locale of LOCALES) {
     entries.push(
       {
@@ -35,24 +47,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: now,
         changeFrequency: "daily",
         priority: 0.8,
-      },
-      {
-        url: `${SITE_URL}/${locale}/about`,
-        lastModified: now,
-        changeFrequency: "monthly",
-        priority: 0.4,
-      },
-      {
-        url: `${SITE_URL}/${locale}/privacy`,
-        lastModified: now,
-        changeFrequency: "yearly",
-        priority: 0.2,
-      },
-      {
-        url: `${SITE_URL}/${locale}/terms`,
-        lastModified: now,
-        changeFrequency: "yearly",
-        priority: 0.2,
       }
     );
   }

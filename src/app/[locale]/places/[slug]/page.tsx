@@ -36,11 +36,20 @@ export async function generateMetadata({
   if (!venue) return {};
 
   const name = pickLocalized(venue.name, loc);
-  const description =
-    pickLocalized(venue.tagline, loc) || pickLocalized(venue.description, loc);
+  // Taglines repeat across similar venues, so lead into the venue's own text.
+  const description = [
+    pickLocalized(venue.tagline, loc),
+    pickLocalized(venue.description, loc),
+  ]
+    .filter(Boolean)
+    .join(" · ")
+    .slice(0, 160);
+  const city = { ko: "파타야", en: "Pattaya", th: "พัทยา", ja: "パタヤ", zh: "芭提雅" }[loc];
+  const category = DICTIONARIES[loc].categories[venue.category];
+  const title = `${name} — ${city} ${category ?? ""}`.trim();
 
   return {
-    title: `${name} — Pattaya | pattaya25`,
+    title: `${title} | pattaya25`,
     description,
     alternates: buildAlternates(
       loc,
@@ -48,7 +57,7 @@ export async function generateMetadata({
       venue.visible_locales
     ),
     openGraph: {
-      title: `${name} | pattaya25`,
+      title: `${title} | pattaya25`,
       description,
       images: venue.cover_image_url ? [venue.cover_image_url] : [],
     },

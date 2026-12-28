@@ -1,6 +1,23 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DICTIONARIES, isValidLocale, type Locale } from "@/lib/i18n";
 import { PartnerApplicationForm } from "@/components/PartnerApplicationForm";
+import { buildAlternates } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isValidLocale(locale)) return {};
+  const dict = DICTIONARIES[locale as Locale];
+  return {
+    title: `${dict.partner.title} | pattaya25`,
+    description: dict.partner.subtitle,
+    alternates: buildAlternates(locale as Locale, "/partner"),
+  };
+}
 
 export default async function PartnerPage({
   params,

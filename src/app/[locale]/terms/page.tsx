@@ -12,7 +12,11 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {};
   return {
     title: "Terms of Service | pattaya25",
-    alternates: buildAlternates(locale as Locale, "/terms"),
+    // Only Korean and English text exists; other languages show the English one.
+    alternates: buildAlternates(locale === "ko" ? "ko" : "en", "/terms", [
+      "ko",
+      "en",
+    ]),
   };
 }
 

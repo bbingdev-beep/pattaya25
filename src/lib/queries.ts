@@ -107,6 +107,8 @@ export async function getPublishedVenuesPage(
     .order("is_featured", { ascending: false })
     .order("rating", { ascending: false })
     .order("created_at", { ascending: false })
+    // Unique tie-breaker: without it a venue can fall between two pages.
+    .order("id")
     .range(from, to);
 
   if (filters?.area && filters.area !== "all") {

@@ -12,7 +12,11 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {};
   return {
     title: "Privacy Policy | pattaya25",
-    alternates: buildAlternates(locale as Locale, "/privacy"),
+    // Only Korean and English text exists; other languages show the English one.
+    alternates: buildAlternates(locale === "ko" ? "ko" : "en", "/privacy", [
+      "ko",
+      "en",
+    ]),
   };
 }
 

@@ -28,9 +28,13 @@ export async function generateMetadata({
   if (!filtered && pageNo > 1) {
     alternates.canonical = `${alternates.canonical}?page=${pageNo}`;
   }
+  const dict = DICTIONARIES[locale as Locale];
+  const paged = !filtered && pageNo > 1;
   return {
-    title: `${DICTIONARIES[locale as Locale].nav.places} | pattaya25`,
-    alternates,
+    title: `${dict.nav.places}${paged ? ` (${pageNo})` : ""} | pattaya25`,
+    description: dict.sections.featuredVenuesSub,
+    // Page numbers differ per language, so later pages declare no alternates.
+    alternates: paged ? { canonical: alternates.canonical } : alternates,
     ...(filtered ? { robots: { index: false, follow: true } } : {}),
   };
 }
