@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { OG_IMAGE } from "@/lib/seo";
 import "@/app/globals.css";
 
 const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING !== "false";
@@ -7,7 +8,9 @@ const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING !== "false";
 export const siteMetadata: Metadata = {
   title: "pattaya25 — Pattaya Local Magazine & VIP Booking Guide",
   description:
-    "Pattaya's 5-language local magazine and concierge booking platform. Discover curated beaches, rooftops, local Naklua seafood, spas, and yachts.",
+    "Pattaya's 5-language local magazine and concierge booking platform. Find restaurants, seafood, cafes, pool villas and Koh Larn stays.",
+  openGraph: { siteName: "pattaya25", type: "website", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image" },
   ...(allowIndexing
     ? {}
     : {

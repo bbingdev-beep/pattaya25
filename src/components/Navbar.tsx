@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Globe, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { categoryHref } from "@/lib/category-pages";
 import { DICTIONARIES, LOCALES, LOCALE_META, type Locale } from "@/lib/i18n";
 
 export function Navbar({ locale }: { locale: Locale }) {
@@ -47,8 +48,8 @@ export function Navbar({ locale }: { locale: Locale }) {
     { href: `/${locale}/magazine`, label: dict.nav.magazine },
     { href: `/${locale}/places`, label: dict.nav.places },
     {
-      href: `/${locale}/places?time=night`,
-      label: dict.nav.tonight,
+      href: categoryHref(locale, "pool-villa"),
+      label: dict.categories["pool-villa"],
     },
     { href: `/${locale}/partner`, label: dict.nav.partner },
   ];

@@ -35,7 +35,6 @@ export interface Dictionary {
   nav: {
     magazine: string;
     places: string;
-    tonight: string;
     partner: string;
     bookNow: string;
   };
@@ -148,7 +147,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     nav: {
       magazine: "Magazine",
       places: "Directory",
-      tonight: "Tonight's Route",
       partner: "List Your Venue",
       bookNow: "VIP Concierge",
     },
@@ -157,8 +155,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       titleLine1: "From Morning Sea",
       titleLine2: "to Midnight Skyline",
       subtitle:
-        "Curated Pattaya nightlife, 34th-floor rooftops, local Naklua seafood, and private yachts — all in one place, in 5 languages.",
-      ctaExplore: "Read Tonight's Issue",
+        "Local Thai kitchens, seafood by the water, cafes, pool villas and the island of Koh Larn — places to eat, stay and explore in Pattaya, all in one guide.",
+      ctaExplore: "Read the Featured Story",
       ctaPlaces: "Explore All Venues",
       livePulse: "Pattaya Nightlife & Day Concierge Live",
     },
@@ -302,7 +300,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     nav: {
       magazine: "매거진",
       places: "업체 디렉토리",
-      tonight: "오늘 밤 코스",
       partner: "입점 신청",
       bookNow: "VIP 예약 컨시어지",
     },
@@ -311,8 +308,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       titleLine1: "낮의 바다부터 밤의 라운지까지,",
       titleLine2: "현지 에디터가 고른 파타야",
       subtitle:
-        "34층 선셋 루프탑부터 워킹스트리트 클럽, 나끌루아 현지 시푸드, 프라이빗 요트까지 — 에디터가 엄선한 파타야 핫플레이스를 한곳에서 확인하세요.",
-      ctaExplore: "오늘 밤 추천 스토리 보기",
+        "한식당과 태국 맛집, 바다 앞 시푸드, 카페, 풀빌라, 그리고 코란섬까지 — 파타야에서 먹고 쉬고 둘러볼 곳을 한곳에서 확인하세요.",
+      ctaExplore: "추천 스토리 보기",
       ctaPlaces: "전체 업체 탐색",
       livePulse: "파타야 데이 & 나이트 실시간 큐레이션",
     },
@@ -456,7 +453,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     nav: {
       magazine: "แมกกาซีน",
       places: "รวมร้านเด็ด",
-      tonight: "แพลนคืนนี้",
       partner: "ลงทะเบียนร้านค้า",
       bookNow: "จอง VIP",
     },
@@ -465,8 +461,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       titleLine1: "จากทะเลตอนเช้า",
       titleLine2: "ถึงเลาจน์ยามค่ำคืนของพัทยา",
       subtitle:
-        "คัดสรรรูฟท็อปวิวทะเล คลับสุดมันส์ ซีฟู้ดนาเกลือ สปายามดึก และเรือยอชต์ส่วนตัว รวมไว้ในที่เดียวให้คุณเลือกดู",
-      ctaExplore: "อ่านไกด์คืนนี้",
+        "ร้านอาหารไทย ซีฟู้ดริมทะเล คาเฟ่ พูลวิลล่า ไปจนถึงเกาะล้าน รวมที่กิน ที่พัก และที่เที่ยวในพัทยาไว้ในที่เดียว",
+      ctaExplore: "อ่านเรื่องแนะนำ",
       ctaPlaces: "ดูร้านทั้งหมด",
       livePulse: "อัปเดตที่เที่ยวกลางวันและกลางคืนพัทยา",
     },
@@ -609,7 +605,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     nav: {
       magazine: "マガジン",
       places: "スポット一覧",
-      tonight: "今夜のおすすめ",
       partner: "掲載のお申し込み",
       bookNow: "VIP予約コンシェルジュ",
     },
@@ -618,7 +613,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       titleLine1: "朝の海から、",
       titleLine2: "夜のスカイラインまで",
       subtitle:
-        "34階のサンセットルーフトップ、ナクルアの本格シーフード、深夜スパ、貸切ヨットまで——現地エディター厳選のパタヤ名店を5言語でまとめてチェック。",
+        "タイ料理に海辺のシーフード、カフェ、プールヴィラ、そしてラン島まで——パタヤで食べて、泊まって、巡る場所をまとめてチェック。",
       ctaExplore: "特集ストーリーを読む",
       ctaPlaces: "すべてのスポットを見る",
       livePulse: "パタヤの昼と夜をリアルタイムに厳選",
@@ -762,7 +757,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     nav: {
       magazine: "杂志特辑",
       places: "精选商户",
-      tonight: "今夜路线",
       partner: "商户入驻",
       bookNow: "VIP 礼宾预订",
     },
@@ -771,8 +765,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       titleLine1: "从白昼翡翠海",
       titleLine2: "到夜晚霓虹天际线",
       subtitle:
-        "严选34层高空酒吧、步行街电音夜店、那歌地道海鲜与私人出海游艇——本地编辑精选推荐，一站式查看。",
-      ctaExplore: "阅读今夜特辑",
+        "泰国菜、海边海鲜、咖啡厅、泳池别墅，还有格兰岛——在芭提雅吃什么、住哪里、去哪玩，一站式查看。",
+      ctaExplore: "阅读推荐故事",
       ctaPlaces: "探索全部商户",
       livePulse: "芭提雅日夜精选实时更新",
     },

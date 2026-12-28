@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Clock } from "lucide-react";
+import { SmartImage } from "@/components/SmartImage";
 import { DICTIONARIES, pickLocalized, type Locale } from "@/lib/i18n";
 import type { Article } from "@/lib/types";
 
@@ -24,11 +25,11 @@ export function ArticleCard({
         className="editorial-card group grid overflow-hidden rounded-2xl lg:grid-cols-12"
       >
         <div className="relative min-h-[260px] overflow-hidden bg-zinc-100 lg:col-span-7 lg:min-h-[380px]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <SmartImage
             src={article.cover_image_url}
             alt={title}
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            sizes="(min-width: 1024px) 700px, 92vw"
           />
         </div>
 
@@ -71,11 +72,11 @@ export function ArticleCard({
       className="editorial-card group grid overflow-hidden rounded-2xl sm:grid-cols-12"
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-zinc-100 sm:col-span-5 sm:aspect-auto">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <SmartImage
           src={article.cover_image_url}
           alt={title}
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes="(min-width: 640px) 260px, 92vw"
         />
       </div>
 

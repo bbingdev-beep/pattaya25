@@ -44,8 +44,8 @@ export default async function AboutPage({
           <>
             <p>
               <strong>pattaya25</strong>는 파타야의 낮과 밤을 아우르는 5개 국어
-              (영어·태국어·한국어·일본어·중국어) 로컬 매거진입니다. 해변
-              액티비티, 로컬 시푸드 맛집, 스파, 카페, 루프탑 라운지까지 현지
+              (영어·태국어·한국어·일본어·중국어) 로컬 매거진입니다. 한식당과
+              태국 맛집, 시푸드, 카페, 스파, 풀빌라, 코란섬까지 현지
               에디터가 직접 선별한 정보를 전달합니다.
             </p>
             <p>
@@ -62,11 +62,11 @@ export default async function AboutPage({
             <p>
               <strong>pattaya25</strong> is a 5-language (English, Thai, Korean,
               Japanese, and Chinese) local lifestyle magazine covering Pattaya
-              from morning beaches to midnight rooftops.
+              from morning cafes to late-night kitchens.
             </p>
             <p>
               Our editorial team curates verified local dining, wellness spas,
-              island activities, and evening venues with clear visitor
+              cafes, pool villas, and Koh Larn stays with clear visitor
               information and optional concierge booking support for partner
               venues.
             </p>

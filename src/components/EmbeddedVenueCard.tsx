@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Clock, MapPin, Sparkles } from "lucide-react";
+import { SmartImage } from "@/components/SmartImage";
 import {
   DICTIONARIES,
   pickLocalized,
@@ -37,11 +38,11 @@ export function EmbeddedVenueCard({
 
         <div className="grid sm:grid-cols-12">
           <div className="relative min-h-[190px] bg-[#1d1a17] sm:col-span-5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <SmartImage
               src={venue.cover_image_url}
               alt={name}
               className="h-full w-full object-cover"
+              sizes="(min-width: 640px) 350px, 92vw"
             />
           </div>
 
@@ -103,11 +104,11 @@ export function EmbeddedVenueCard({
 
       <div className="grid sm:grid-cols-12">
         <div className="relative min-h-[190px] bg-zinc-100 sm:col-span-5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <SmartImage
             src={venue.cover_image_url}
             alt={name}
             className="h-full w-full object-cover"
+            sizes="(min-width: 640px) 350px, 92vw"
           />
         </div>
 

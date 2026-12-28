@@ -257,6 +257,23 @@ export async function getVenueAreaCounts(
     .sort((a, b) => b.count - a.count);
 }
 
+/** Categories with at least one published venue in this language. */
+export async function getAvailableCategories(
+  locale: Locale
+): Promise<string[]> {
+  const { data, error } = await supabase
+    .from("venues")
+    .select("category")
+    .eq("status", "published")
+    .contains("visible_locales", [locale]);
+
+  if (error) {
+    console.error("Failed to fetch categories:", error.message);
+    return [];
+  }
+  return [...new Set((data ?? []).map((v) => v.category as string))];
+}
+
 /** Languages in which a category has at least one published venue. */
 export async function getCategoryLocales(category: string): Promise<Locale[]> {
   const { data, error } = await supabase

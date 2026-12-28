@@ -38,11 +38,14 @@ export function PlacesFilterBar({
   locale,
   totalCount,
   category,
+  availableCategories,
 }: {
   locale: Locale;
   totalCount: number;
   /** Set on a category page, where the category is in the path. */
   category?: string;
+  /** Categories that have venues; the others are left out of the list. */
+  availableCategories: string[];
 }) {
   const dict = DICTIONARIES[locale];
   const router = useRouter();
@@ -103,7 +106,12 @@ export function PlacesFilterBar({
             onChange={(e) => updateFilter("category", e.target.value)}
             className="w-full rounded-xl border border-zinc-200 bg-[#faf9f6] px-3.5 py-2.5 text-sm text-zinc-900 outline-none focus:border-zinc-900"
           >
-            {CATEGORY_KEYS.map((key) => (
+            {CATEGORY_KEYS.filter(
+              (key) =>
+                key === "all" ||
+                key === currentCategory ||
+                availableCategories.includes(key)
+            ).map((key) => (
               <option key={key} value={key}>
                 {key === "all"
                   ? dict.filters.allCategories

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SmartImage } from "@/components/SmartImage";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 
 export function VenuePhotoGallery({
@@ -43,12 +44,13 @@ export function VenuePhotoGallery({
     <div className="w-full min-w-0">
       {/* Main Interactive Hero Photo */}
       <div className="group relative aspect-[16/10] w-full overflow-hidden bg-zinc-100">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <SmartImage
           src={currentPhoto}
           alt={`${venueName} (${activeIndex + 1}/${photos.length})`}
           onClick={() => setLightboxOpen(true)}
           className="h-full w-full cursor-zoom-in object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+          sizes="(min-width: 1024px) 800px, 92vw"
+          priority
         />
 
         {/* Prev / Next arrows on hover when multiple photos exist */}
@@ -108,11 +110,11 @@ export function VenuePhotoGallery({
                     : "opacity-70 hover:opacity-100"
                 }`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <SmartImage
                   src={url}
                   alt={`${venueName} thumbnail ${idx + 1}`}
                   className="h-full w-full object-cover"
+                  sizes="96px"
                 />
               </button>
             );
@@ -199,11 +201,11 @@ export function VenuePhotoGallery({
                       : "opacity-45 hover:opacity-80"
                   }`}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <SmartImage
                     src={url}
                     alt={`${venueName} preview ${idx + 1}`}
                     className="h-full w-full object-cover"
+                    sizes="80px"
                   />
                 </button>
               ))}

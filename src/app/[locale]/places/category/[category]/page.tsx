@@ -13,6 +13,7 @@ import { CATEGORY_PAGES, hasCategoryPage } from "@/lib/category-pages";
 import { buildAlternates, SITE_URL } from "@/lib/seo";
 import {
   getArticlesBySlugs,
+  getAvailableCategories,
   getCategoryLocales,
   getPublishedVenuesPage,
   getVenueAreaCounts,
@@ -80,11 +81,16 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
   const copy = copies[loc];
   const requestedPage = parsePage((await searchParams).page);
 
-  const [{ venues, totalCount, page, totalPages }, areaCounts, articles] =
-    await Promise.all([
+  const [
+    { venues, totalCount, page, totalPages },
+    areaCounts,
+    articles,
+    availableCategories,
+  ] = await Promise.all([
       getPublishedVenuesPage(loc, { category }, requestedPage, PAGE_SIZE),
       getVenueAreaCounts(loc, category),
       getArticlesBySlugs(articleSlugs, loc),
+      getAvailableCategories(loc),
     ]);
 
   if (venues.length === 0) {
@@ -171,6 +177,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
           locale={loc}
           totalCount={totalCount}
           category={category}
+          availableCategories={availableCategories}
         />
       </Suspense>
 

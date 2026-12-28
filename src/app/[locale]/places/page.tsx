@@ -4,7 +4,7 @@ import { hasCategoryPage } from "@/lib/category-pages";
 import { buildAlternates } from "@/lib/seo";
 import { Suspense } from "react";
 import { DICTIONARIES, isValidLocale, type Locale } from "@/lib/i18n";
-import { getPublishedVenuesPage } from "@/lib/queries";
+import { getAvailableCategories, getPublishedVenuesPage } from "@/lib/queries";
 import { PlacesFilterBar } from "@/components/PlacesFilterBar";
 import { VenueCard } from "@/components/VenueCard";
 import { Pagination } from "@/components/Pagination";
@@ -76,17 +76,21 @@ export default async function PlacesDirectoryPage({
     );
   }
 
-  const { venues, totalCount, page, totalPages } = await getPublishedVenuesPage(
-    loc,
-    {
-      area: sp.area,
-      category: sp.category,
-      time: sp.time,
-      partnerOnly: sp.partner === "true",
-    },
-    requestedPage,
-    PAGE_SIZE
-  );
+  const [availableCategories, { venues, totalCount, page, totalPages }] =
+    await Promise.all([
+      getAvailableCategories(loc),
+      getPublishedVenuesPage(
+        loc,
+        {
+          area: sp.area,
+          category: sp.category,
+          time: sp.time,
+          partnerOnly: sp.partner === "true",
+        },
+        requestedPage,
+        PAGE_SIZE
+      ),
+    ]);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -103,7 +107,11 @@ export default async function PlacesDirectoryPage({
       </div>
 
       <Suspense fallback={null}>
-        <PlacesFilterBar locale={loc} totalCount={totalCount} />
+        <PlacesFilterBar
+          locale={loc}
+          totalCount={totalCount}
+          availableCategories={availableCategories}
+        />
       </Suspense>
 
       {venues.length === 0 ? (

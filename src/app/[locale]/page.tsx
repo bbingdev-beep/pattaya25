@@ -8,9 +8,10 @@ import {
   type Locale,
 } from "@/lib/i18n";
 import { categoryHref } from "@/lib/category-pages";
-import { buildAlternates } from "@/lib/seo";
+import { buildAlternates, OG_IMAGE } from "@/lib/seo";
 import { getPublishedArticles, getPublishedVenues } from "@/lib/queries";
 import { ArticleCard } from "@/components/ArticleCard";
+import { SmartImage } from "@/components/SmartImage";
 import { VenueCard } from "@/components/VenueCard";
 import { notFound } from "next/navigation";
 
@@ -34,6 +35,7 @@ export async function generateMetadata({
       title: `pattaya25 — ${dict.hero.titleLine1} ${dict.hero.titleLine2}`,
       description: dict.hero.subtitle,
       type: "website",
+      images: [OG_IMAGE],
     },
   };
 }
@@ -118,7 +120,9 @@ export default async function HomePage({
                     "nightlife",
                     "ktv",
                   ] as const
-                ).map((cat) => (
+                )
+                  .filter((cat) => venues.some((v) => v.category === cat))
+                  .map((cat) => (
                   <Link
                     key={cat}
                     href={categoryHref(loc, cat)}
@@ -138,11 +142,12 @@ export default async function HomePage({
                   className="editorial-card group block overflow-hidden rounded-2xl"
                 >
                   <div className="aspect-[16/10] overflow-hidden bg-zinc-100">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <SmartImage
                       src={featuredArticle.cover_image_url}
                       alt={pickLocalized(featuredArticle.title, loc)}
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      sizes="(min-width: 1024px) 600px, 92vw"
+                      priority
                     />
                   </div>
                   <div className="p-6">

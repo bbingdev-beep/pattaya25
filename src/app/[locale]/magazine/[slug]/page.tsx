@@ -11,6 +11,7 @@ import {
 import { buildAlternates, SITE_URL } from "@/lib/seo";
 import { getArticleBySlug, getVenuesBySlugs } from "@/lib/queries";
 import { EmbeddedVenueCard } from "@/components/EmbeddedVenueCard";
+import { SmartImage } from "@/components/SmartImage";
 import { AdSlot } from "@/components/AdSlot";
 
 export const revalidate = 60;
@@ -207,11 +208,12 @@ export default async function MagazineArticlePage({
                 : "border-zinc-200 bg-zinc-100"
             }`}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <SmartImage
               src={article.cover_image_url}
               alt={title}
               className="h-full w-full object-cover"
+              sizes="(min-width: 896px) 832px, 92vw"
+              priority
             />
           </div>
         </div>
@@ -273,11 +275,11 @@ export default async function MagazineArticlePage({
                         : "border-zinc-200 bg-zinc-100"
                     }`}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <SmartImage
                       src={block.url}
                       alt={caption || title}
                       className="aspect-[16/10] w-full object-cover"
+                      sizes="(min-width: 896px) 832px, 92vw"
                     />
                   </div>
                   {caption && (

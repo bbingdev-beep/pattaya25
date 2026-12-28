@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Clock, MapPin } from "lucide-react";
+import { SmartImage } from "@/components/SmartImage";
 import { DICTIONARIES, pickLocalized, type Locale } from "@/lib/i18n";
 import type { Venue } from "@/lib/types";
 
@@ -21,11 +22,11 @@ export function VenueCard({
       className="editorial-card group flex flex-col overflow-hidden rounded-2xl"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-100">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <SmartImage
           src={venue.cover_image_url}
           alt={name}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 46vw, 92vw"
         />
 
         {/* Top Badge */}
