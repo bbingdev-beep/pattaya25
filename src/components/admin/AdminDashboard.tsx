@@ -33,6 +33,7 @@ interface BookingRow {
   contact_channel: string;
   contact_handle: string;
   visit_date: string;
+  check_out_date: string | null;
   visit_time: string | null;
   party_size: number;
   selected_course: string | null;
@@ -586,7 +587,10 @@ export function AdminDashboard() {
                             {b.locale}
                           </span>
                           <span className="text-xs text-zinc-500">
-                            {b.visit_date} {b.visit_time ?? ""} · {b.party_size}명
+                            {b.check_out_date
+                              ? `${b.visit_date} ~ ${b.check_out_date} 숙박`
+                              : `${b.visit_date} ${b.visit_time ?? ""}`}{" "}
+                            · {b.party_size}명
                           </span>
                         </div>
                         <p className="mt-1 text-sm text-zinc-700">

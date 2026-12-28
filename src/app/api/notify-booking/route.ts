@@ -8,6 +8,7 @@ interface NotifyBookingBody {
   contactChannel?: string;
   contactHandle?: string;
   visitDate?: string;
+  checkOutDate?: string | null;
   visitTime?: string;
   partySize?: number;
   selectedCourse?: string | null;
@@ -45,6 +46,9 @@ export async function POST(request: Request) {
   const channel = escapeHtml(String(body.contactChannel ?? "-").toUpperCase());
   const handle = escapeHtml(String(body.contactHandle ?? "-"));
   const visitDate = escapeHtml(String(body.visitDate ?? "-"));
+  const checkOutDate = body.checkOutDate
+    ? escapeHtml(String(body.checkOutDate))
+    : null;
   const visitTime = escapeHtml(String(body.visitTime ?? ""));
   const partySize = Number(body.partySize) || 1;
   const locale = escapeHtml(String(body.locale ?? "ko").toUpperCase());
@@ -56,7 +60,9 @@ export async function POST(request: Request) {
     `🌐 <b>언어:</b> ${locale}`,
     `👤 <b>예약자:</b> ${customerName}`,
     `💬 <b>연락처:</b> [${channel}] <code>${handle}</code>`,
-    `📅 <b>방문일시:</b> ${visitDate}${visitTime ? ` ${visitTime}` : ""}`,
+    checkOutDate
+      ? `📅 <b>숙박:</b> ${visitDate} 체크인 ~ ${checkOutDate} 체크아웃`
+      : `📅 <b>방문일시:</b> ${visitDate}${visitTime ? ` ${visitTime}` : ""}`,
     `👥 <b>인원:</b> ${partySize}명`,
   ];
 

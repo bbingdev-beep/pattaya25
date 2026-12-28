@@ -96,10 +96,14 @@ export interface Dictionary {
     handle: string;
     handlePlaceholder: string;
     date: string;
+    checkIn: string;
+    checkOut: string;
+    nights: string;
     time: string;
     partySize: string;
     notes: string;
     notesPlaceholder: string;
+    stayNotesPlaceholder: string;
     submit: string;
     submitting: string;
     successTitle: string;
@@ -241,10 +245,14 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       handle: "Messenger ID / Phone",
       handlePlaceholder: "@yourid or +66 / +82 ...",
       date: "Visit Date",
+      checkIn: "Check-in",
+      checkOut: "Check-out",
+      nights: "{n} night(s)",
       time: "Preferred Time",
       partySize: "Guests",
       notes: "Special Requests (optional)",
       notesPlaceholder: "Window table, birthday cake, bottle preference...",
+      stayNotesPlaceholder: "Bedrooms needed, barbecue, arrival time...",
       submit: "Send Booking Request",
       submitting: "Sending...",
       successTitle: "Booking Request Received!",
@@ -394,10 +402,14 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       handle: "메신저 ID 또는 연락처",
       handlePlaceholder: "카카오톡 ID / LINE ID / 전화번호",
       date: "방문 날짜",
+      checkIn: "체크인",
+      checkOut: "체크아웃",
+      nights: "{n}박",
       time: "희망 시간",
       partySize: "인원수",
       notes: "요청 사항 (선택)",
       notesPlaceholder: "창가/선셋 테이블 요청, VIP 바틀 문의 등",
+      stayNotesPlaceholder: "필요한 침실 수, 바비큐, 도착 예정 시간 등",
       submit: "무료 예약 신청 보내기",
       submitting: "접수 중...",
       successTitle: "예약 신청이 접수되었습니다!",
@@ -547,10 +559,14 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       handle: "LINE ID / WhatsApp / เบอร์โทร",
       handlePlaceholder: "@lineid หรือ 08x-xxx-xxxx",
       date: "วันที่เข้าใช้บริการ",
+      checkIn: "เช็คอิน",
+      checkOut: "เช็คเอาท์",
+      nights: "{n} คืน",
       time: "เวลาที่ต้องการ",
       partySize: "จำนวนท่าน",
       notes: "คำขอเพิ่มเติม (ไม่บังคับ)",
       notesPlaceholder: "ขอโต๊ะริมวิว, เค้กวันเกิด ฯลฯ",
+      stayNotesPlaceholder: "จำนวนห้องนอน, บาร์บีคิว, เวลาที่จะมาถึง ฯลฯ",
       submit: "ยืนยันคำขอจอง",
       submitting: "กำลังส่ง...",
       successTitle: "ได้รับคำขอจองแล้ว!",
@@ -699,10 +715,14 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       handle: "IDまたは電話番号",
       handlePlaceholder: "LINE ID / WhatsApp / 電話番号",
       date: "ご来店日",
+      checkIn: "チェックイン",
+      checkOut: "チェックアウト",
+      nights: "{n}泊",
       time: "ご希望時間",
       partySize: "人数",
       notes: "ご要望（任意）",
       notesPlaceholder: "海側の席希望、誕生日サプライズなど...",
+      stayNotesPlaceholder: "必要な寝室数、バーベキュー、到着予定時刻など",
       submit: "無料で予約リクエストを送る",
       submitting: "送信中...",
       successTitle: "予約リクエストを受け付けました！",
@@ -851,10 +871,14 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       handle: "账号 ID 或手机号",
       handlePlaceholder: "LINE / WhatsApp / 电话",
       date: "到访日期",
+      checkIn: "入住日期",
+      checkOut: "退房日期",
+      nights: "{n}晚",
       time: "预计时间",
       partySize: "人数",
       notes: "备注需求（选填）",
       notesPlaceholder: "海景景观座、生日布置、卡座咨询等...",
+      stayNotesPlaceholder: "所需卧室数、烧烤、预计到达时间等",
       submit: "免费提交预订申请",
       submitting: "提交中...",
       successTitle: "预订申请已收到！",

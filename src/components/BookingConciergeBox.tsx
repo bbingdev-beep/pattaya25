@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   CheckCircle2,
   ExternalLink,
@@ -12,6 +12,14 @@ import { trackEvent } from "@/lib/analytics";
 import { supabase } from "@/lib/supabase";
 import { MessengerInquiryButtons } from "@/components/MessengerInquiryButtons";
 import type { Venue } from "@/lib/types";
+
+/** Date `days` from now, or after `from`, as YYYY-MM-DD in local time. */
+function dateString(days = 0, from?: string): string {
+  const d = from ? new Date(`${from}T00:00:00`) : new Date();
+  d.setDate(d.getDate() + days);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
 
 export function BookingConciergeBox({
   venue,
@@ -39,9 +47,16 @@ export function BookingConciergeBox({
         : "whatsapp"
   );
   const [contactHandle, setContactHandle] = useState("");
-  const [visitDate, setVisitDate] = useState(
-    new Date().toISOString().split("T")[0]
-  );
+  // Pool villas are booked by the night: check-in and check-out, no time.
+  const isStay = venue.category === "pool-villa";
+  // Dates are set in the browser because the page itself may be cached.
+  const [today, setToday] = useState("");
+  const [visitDate, setVisitDate] = useState("");
+  const [checkOutDate, setCheckOutDate] = useState("");
+  useEffect(() => {
+    setToday(dateString());
+    if (!isStay) setVisitDate(dateString());
+  }, [isStay]);
   const [visitTime, setVisitTime] = useState("19:00");
   const [partySize, setPartySize] = useState(2);
   const [notes, setNotes] = useState("");
@@ -54,6 +69,18 @@ export function BookingConciergeBox({
   const estimatedTotal = selectedCourse
     ? selectedCourse.price_thb * Math.max(1, partySize)
     : 0;
+
+  const nights =
+    isStay && visitDate && checkOutDate > visitDate
+      ? Math.round((Date.parse(checkOutDate) - Date.parse(visitDate)) / 864e5)
+      : 0;
+
+  const changeVisitDate = (value: string) => {
+    setVisitDate(value);
+    if (isStay && value && checkOutDate <= value) {
+      setCheckOutDate(dateString(1, value));
+    }
+  };
 
   const trackClick = (
     channel: "affiliate" | "line" | "whatsapp" | "kakao" | "maps"
@@ -94,7 +121,8 @@ export function BookingConciergeBox({
       contact_channel: contactChannel,
       contact_handle: contactHandle.trim(),
       visit_date: visitDate,
-      visit_time: visitTime,
+      check_out_date: isStay ? checkOutDate : null,
+      visit_time: isStay ? null : visitTime,
       party_size: Number(partySize) || 2,
       selected_course: courseLabel,
       estimated_total_thb: estimatedTotal > 0 ? estimatedTotal : null,
@@ -122,6 +150,7 @@ export function BookingConciergeBox({
         contactChannel: payload.contact_channel,
         contactHandle: payload.contact_handle,
         visitDate: payload.visit_date,
+        checkOutDate: payload.check_out_date,
         visitTime: payload.visit_time,
         partySize: payload.party_size,
         selectedCourse: payload.selected_course,
@@ -294,27 +323,49 @@ export function BookingConciergeBox({
           <div className="grid grid-cols-2 gap-2.5">
             <div>
               <label className="mb-1 block text-xs font-medium text-zinc-700">
-                {dict.booking.date} *
+                {isStay ? dict.booking.checkIn : dict.booking.date} *
               </label>
               <input
                 type="date"
                 required
+                min={today || undefined}
                 value={visitDate}
-                onChange={(e) => setVisitDate(e.target.value)}
+                onChange={(e) => changeVisitDate(e.target.value)}
                 className="w-full rounded-xl border border-zinc-200 bg-[#faf9f6] px-3 py-2.5 text-sm text-zinc-900 outline-none focus:border-zinc-900 focus:bg-white"
               />
             </div>
-            <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-700">
-                {dict.booking.time}
-              </label>
-              <input
-                type="time"
-                value={visitTime}
-                onChange={(e) => setVisitTime(e.target.value)}
-                className="w-full rounded-xl border border-zinc-200 bg-[#faf9f6] px-3 py-2.5 text-sm text-zinc-900 outline-none focus:border-zinc-900 focus:bg-white"
-              />
-            </div>
+            {isStay ? (
+              <div>
+                <label className="mb-1 block text-xs font-medium text-zinc-700">
+                  {dict.booking.checkOut} *
+                  {nights > 0 && (
+                    <span className="ml-1 font-bold text-[#c03e26]">
+                      ({dict.booking.nights.replace("{n}", String(nights))})
+                    </span>
+                  )}
+                </label>
+                <input
+                  type="date"
+                  required
+                  min={today ? dateString(1, visitDate || today) : undefined}
+                  value={checkOutDate}
+                  onChange={(e) => setCheckOutDate(e.target.value)}
+                  className="w-full rounded-xl border border-zinc-200 bg-[#faf9f6] px-3 py-2.5 text-sm text-zinc-900 outline-none focus:border-zinc-900 focus:bg-white"
+                />
+              </div>
+            ) : (
+              <div>
+                <label className="mb-1 block text-xs font-medium text-zinc-700">
+                  {dict.booking.time}
+                </label>
+                <input
+                  type="time"
+                  value={visitTime}
+                  onChange={(e) => setVisitTime(e.target.value)}
+                  className="w-full rounded-xl border border-zinc-200 bg-[#faf9f6] px-3 py-2.5 text-sm text-zinc-900 outline-none focus:border-zinc-900 focus:bg-white"
+                />
+              </div>
+            )}
           </div>
 
           <div>
@@ -325,7 +376,11 @@ export function BookingConciergeBox({
               rows={2}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder={dict.booking.notesPlaceholder}
+              placeholder={
+                isStay
+                  ? dict.booking.stayNotesPlaceholder
+                  : dict.booking.notesPlaceholder
+              }
               className="w-full rounded-xl border border-zinc-200 bg-[#faf9f6] px-3.5 py-2.5 text-sm text-zinc-900 placeholder-zinc-400 outline-none focus:border-zinc-900 focus:bg-white"
             />
           </div>

@@ -156,6 +156,7 @@ export interface BookingInquiryInput {
   contact_channel: "line" | "whatsapp" | "kakao" | "email" | "phone";
   contact_handle: string;
   visit_date: string;
+  check_out_date?: string;
   visit_time?: string;
   party_size: number;
   selected_course?: string;
