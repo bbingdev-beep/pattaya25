@@ -2,6 +2,15 @@ import { supabase } from "./supabase";
 import { LOCALES, type Locale } from "./i18n";
 import type { Article, Venue } from "./types";
 
+/**
+ * A failed query must not look like "no such venue": a 404 or an empty list
+ * would be cached and could drop pages from search. Throwing answers with a
+ * temporary 500, or keeps the last good copy of a cached page.
+ */
+function fail(what: string, error: { message: string }): never {
+  throw new Error(`${what}: ${error.message}`);
+}
+
 export async function getPublishedArticles(locale: Locale): Promise<Article[]> {
   const { data, error } = await supabase
     .from("articles")
@@ -12,8 +21,7 @@ export async function getPublishedArticles(locale: Locale): Promise<Article[]> {
     .order("published_at", { ascending: false });
 
   if (error) {
-    console.error("Failed to fetch articles:", error.message);
-    return [];
+    fail("Failed to fetch articles", error);
   }
   return (data ?? []) as Article[];
 }
@@ -31,8 +39,7 @@ export async function getArticleBySlug(
     .maybeSingle();
 
   if (error) {
-    console.error("Failed to fetch article:", error.message);
-    return null;
+    fail("Failed to fetch article", error);
   }
   return (data as Article) ?? null;
 }
@@ -73,8 +80,7 @@ export async function getPublishedVenues(
 
   const { data, error } = await query;
   if (error) {
-    console.error("Failed to fetch venues:", error.message);
-    return [];
+    fail("Failed to fetch venues", error);
   }
   return (data ?? []) as Venue[];
 }
@@ -159,8 +165,11 @@ export async function getPublishedVenuesPage(
 
   const { data, count, error } = await query;
   if (error) {
-    console.error("Failed to fetch paginated venues:", error.message);
-    return { venues: [], totalCount: 0, page: 1, totalPages: 1 };
+    // PGRST103: the page number is past the end, which is not a failure.
+    if (error.code === "PGRST103") {
+      return { venues: [], totalCount: 0, page: 1, totalPages: 1 };
+    }
+    fail("Failed to fetch paginated venues", error);
   }
 
   if (words.length) {
@@ -179,7 +188,7 @@ export async function getPublishedVenuesPage(
         .select("*")
         .in("id", pageIds);
       if (fullError) {
-        console.error("Failed to fetch found venues:", fullError.message);
+        fail("Failed to fetch found venues", fullError);
       }
       venues = ((full ?? []) as Venue[]).sort(
         (a, b) => pageIds.indexOf(a.id) - pageIds.indexOf(b.id)
@@ -211,8 +220,7 @@ export async function getVenueBySlug(
     .maybeSingle();
 
   if (error) {
-    console.error("Failed to fetch venue:", error.message);
-    return null;
+    fail("Failed to fetch venue", error);
   }
   return (data as Venue) ?? null;
 }
@@ -230,8 +238,7 @@ export async function getVenuesBySlugs(
     .contains("visible_locales", [locale]);
 
   if (error) {
-    console.error("Failed to fetch venues by slugs:", error.message);
-    return {};
+    fail("Failed to fetch venues by slugs", error);
   }
 
   const map: Record<string, Venue> = {};
@@ -250,7 +257,8 @@ export async function getArticlesForVenue(
     .select("article_id")
     .eq("venue_id", venueId);
 
-  if (linkError || !links || links.length === 0) return [];
+  if (linkError) fail("Failed to fetch article links", linkError);
+  if (!links || links.length === 0) return [];
 
   const articleIds = links.map((row) => row.article_id);
   const { data, error } = await supabase
@@ -261,7 +269,7 @@ export async function getArticlesForVenue(
     .contains("visible_locales", [locale])
     .order("published_at", { ascending: false });
 
-  if (error) return [];
+  if (error) fail("Failed to fetch articles for venue", error);
   return (data ?? []) as Article[];
 }
 
@@ -278,8 +286,7 @@ export async function getArticlesBySlugs(
     .contains("visible_locales", [locale]);
 
   if (error) {
-    console.error("Failed to fetch articles by slugs:", error.message);
-    return [];
+    fail("Failed to fetch articles by slugs", error);
   }
   // Keep the order the caller asked for.
   return ((data ?? []) as Article[]).sort(
@@ -299,8 +306,7 @@ export async function getVenueAreaCounts(
     .contains("visible_locales", [locale]);
 
   if (error) {
-    console.error("Failed to fetch area counts:", error.message);
-    return [];
+    fail("Failed to fetch area counts", error);
   }
   const counts = new Map<string, number>();
   for (const { area } of data ?? []) {
@@ -322,8 +328,7 @@ export async function getAvailableCategories(
     .contains("visible_locales", [locale]);
 
   if (error) {
-    console.error("Failed to fetch categories:", error.message);
-    return [];
+    fail("Failed to fetch categories", error);
   }
   return [...new Set((data ?? []).map((v) => v.category as string))];
 }
@@ -337,8 +342,7 @@ export async function getCategoryLocales(category: string): Promise<Locale[]> {
     .eq("category", category);
 
   if (error) {
-    console.error("Failed to fetch category locales:", error.message);
-    return [...LOCALES];
+    fail("Failed to fetch category locales", error);
   }
   const found = new Set((data ?? []).flatMap((v) => v.visible_locales ?? []));
   return LOCALES.filter((loc) => found.has(loc));

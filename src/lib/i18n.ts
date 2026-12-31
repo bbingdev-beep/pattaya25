@@ -92,6 +92,7 @@ export interface Dictionary {
     viewVenueDetail: string;
     relatedStories: string;
   };
+  errorPage: { title: string; body: string; retry: string };
   booking: {
     title: string;
     subtitle: string;
@@ -248,6 +249,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       editorPickInArticle: "Featured in This Story",
       viewVenueDetail: "View Details",
       relatedStories: "Featured in Stories",
+    },
+    errorPage: {
+      title: "This page is taking a break",
+      body: "We could not load it just now. Please try again in a moment.",
+      retry: "Try again",
     },
     booking: {
       title: "Booking Request",
@@ -414,6 +420,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       viewVenueDetail: "매장 상세",
       relatedStories: "이 매장이 소개된 매거진",
     },
+    errorPage: {
+      title: "잠시 페이지를 불러오지 못했습니다",
+      body: "일시적인 오류입니다. 잠시 후 다시 시도해 주세요.",
+      retry: "다시 시도",
+    },
     booking: {
       title: "예약 신청",
       subtitle: "간단한 정보만 남겨주시면 현지 컨시어지가 메신저로 예약을 빠르게 확정해 드립니다.",
@@ -579,6 +590,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       viewVenueDetail: "ดูรายละเอียด",
       relatedStories: "ปรากฏในบทความ",
     },
+    errorPage: {
+      title: "โหลดหน้านี้ไม่ได้ชั่วคราว",
+      body: "เกิดข้อผิดพลาดชั่วคราว กรุณาลองใหม่อีกครั้งในอีกสักครู่",
+      retry: "ลองอีกครั้ง",
+    },
     booking: {
       title: "ส่งคำขอจอง",
       subtitle: "กรอกข้อมูลด้านล่าง ทีมคอนเซียร์จของเราจะติดต่อยืนยันการจองผ่านแชทอย่างรวดเร็ว",
@@ -743,6 +759,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       viewVenueDetail: "店舗詳細",
       relatedStories: "このお店が紹介された記事",
     },
+    errorPage: {
+      title: "ページを一時的に読み込めません",
+      body: "一時的なエラーです。しばらくしてからもう一度お試しください。",
+      retry: "再読み込み",
+    },
     booking: {
       title: "予約リクエスト",
       subtitle: "必要事項をご入力いただくと、現地コンシェルジュよりメッセンジャーで迅速にご予約を確定いたします。",
@@ -906,6 +927,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       editorPickInArticle: "本期推荐商户",
       viewVenueDetail: "查看详情",
       relatedStories: "相关杂志特辑",
+    },
+    errorPage: {
+      title: "页面暂时无法加载",
+      body: "出现临时错误，请稍后重试。",
+      retry: "重试",
     },
     booking: {
       title: "预订申请",

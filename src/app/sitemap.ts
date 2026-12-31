@@ -73,6 +73,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .eq("status", "published"),
   ]);
 
+  // Keep the previous sitemap rather than publish one without these pages.
+  const failed = articlesRes.error ?? venuesRes.error;
+  if (failed) throw new Error(`Failed to build sitemap: ${failed.message}`);
+
   for (const art of articlesRes.data ?? []) {
     const locs = (art.visible_locales ?? LOCALES) as Locale[];
     for (const locale of locs) {
