@@ -38,6 +38,9 @@ const AREAS = [
   "north-pattaya",
   "jomtien",
   "koh-larn",
+  "east-pattaya",
+  "sattahip",
+  "sriracha",
 ] as const;
 
 export function VenueFormModal({

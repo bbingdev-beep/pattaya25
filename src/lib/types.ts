@@ -42,7 +42,10 @@ export interface Venue {
     | "naklua"
     | "pratumnak"
     | "north-pattaya"
-    | "koh-larn";
+    | "koh-larn"
+    | "east-pattaya"
+    | "sattahip"
+    | "sriracha";
   time_of_day: "day" | "night" | "both";
   name: LocalizedText;
   tagline: LocalizedText;

@@ -31,6 +31,9 @@ const AREA_OPTIONS = [
   "north-pattaya",
   "jomtien",
   "koh-larn",
+  "east-pattaya",
+  "sattahip",
+  "sriracha",
 ] as const;
 
 export function PartnerApplicationForm({ locale }: { locale: Locale }) {

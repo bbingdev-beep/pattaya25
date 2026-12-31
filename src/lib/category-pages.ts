@@ -386,6 +386,46 @@ export const CATEGORY_PAGES: Record<string, CategoryPage> = {
       },
     },
   },
+  activity: {
+    articles: [],
+    copy: {
+      ko: {
+        title: "파타야 가볼만한 곳: 입장권 관광지·액티비티",
+        description:
+          "파타야 관광지와 액티비티를 지역, 영업시간, 요금과 함께 모았습니다. 농눅 빌리지, 진리의 성전, 워터파크, 동물원, 공연, 아이와 갈 곳까지 비교하세요.",
+        intro:
+          "파타야에는 정원·동물원·워터파크처럼 아이와 가기 좋은 곳부터 카바레 공연, 스카이다이빙 같은 어른용 체험까지 있습니다.\n\n사타힙과 시라차의 관광지는 시내에서 거리가 있으니 하루 일정으로 묶고, 입장 요금은 판매처와 시기에 따라 다르니 예매 전에 확인하세요.",
+      },
+      en: {
+        title: "Things to Do in Pattaya: Attractions & Activities",
+        description:
+          "Pattaya attractions and activities with area, opening hours and prices: Nong Nooch garden, the Sanctuary of Truth, water parks, zoos, shows and places for children.",
+        intro:
+          "Pattaya ranges from gardens, zoos and water parks that suit children to cabaret shows and skydiving for adults.\n\nSights in Sattahip and Si Racha are a drive from the city, so plan a day for them. Ticket prices differ by seller and season, so check before booking.",
+      },
+      th: {
+        title: "ที่เที่ยวพัทยา: สถานที่ท่องเที่ยวและกิจกรรม",
+        description:
+          "รวมที่เที่ยวและกิจกรรมในพัทยา พร้อมย่าน เวลาเปิด และราคา ทั้งสวนนงนุช ปราสาทสัจธรรม สวนน้ำ สวนสัตว์ โชว์ และที่เที่ยวสำหรับเด็ก",
+        intro:
+          "พัทยามีทั้งสวน สวนสัตว์ สวนน้ำที่เหมาะกับเด็ก ไปจนถึงคาบาเรต์โชว์และกระโดดร่มสำหรับผู้ใหญ่\n\nที่เที่ยวแถวสัตหีบและศรีราชาอยู่ห่างจากตัวเมือง ควรจัดเป็นทริปหนึ่งวัน ราคาตั๋วต่างกันตามผู้ขายและช่วงเวลา ควรตรวจก่อนจอง",
+      },
+      ja: {
+        title: "パタヤ観光おすすめ：人気スポットとアクティビティ",
+        description:
+          "パタヤの観光地とアクティビティをエリア、営業時間、料金つきで紹介。ノンヌット、真理の聖域、ウォーターパーク、動物園、ショー、子連れスポットまで。",
+        intro:
+          "パタヤには庭園、動物園、ウォーターパークなど子連れ向きの場所から、キャバレーショーやスカイダイビングまであります。\n\nサッタヒープやシラチャは市内から距離があるので一日かけて。料金は販売元や時期で違うため予約前に確認してください。",
+      },
+      zh: {
+        title: "芭提雅景点推荐：门票景点与玩乐项目",
+        description:
+          "汇总芭提雅景点和玩乐项目，附区域、营业时间和价格：东芭乐园、真理寺、水上乐园、动物园、表演秀和亲子去处。",
+        intro:
+          "芭提雅既有适合带孩子的园林、动物园和水上乐园，也有歌舞秀和高空跳伞等成人项目。\n\n梭桃邑和是拉差的景点离市区较远，建议安排一整天。门票价格因渠道和时间不同，请订票前确认。",
+      },
+    },
+  },
   rental: {
     articles: ["koh-larn-overnight-scooter-trip"],
     copy: {
