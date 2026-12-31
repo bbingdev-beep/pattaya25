@@ -56,6 +56,7 @@ export interface Dictionary {
     featuredVenuesSub: string;
     viewAll: string;
     readStory: string;
+    loadMore: string;
     minRead: string;
     partnerBannerTitle: string;
     partnerBannerSub: string;
@@ -177,6 +178,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       featuredVenuesSub: "Pattaya spots picked by pattaya25 editors",
       viewAll: "View All",
       readStory: "Read Story",
+      loadMore: "Show more",
       minRead: "min read",
       partnerBannerTitle: "Own a Venue in Pattaya?",
       partnerBannerSub:
@@ -341,6 +343,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       featuredVenuesSub: "pattaya25 에디터가 고른 파타야 추천 스팟",
       viewAll: "전체 보기",
       readStory: "스토리 읽기",
+      loadMore: "더 보기",
       minRead: "분 읽기",
       partnerBannerTitle: "파타야에서 매장을 운영 중이신가요?",
       partnerBannerSub:
@@ -505,6 +508,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       featuredVenuesSub: "สถานที่แนะนำในพัทยา คัดโดยทีมบรรณาธิการ pattaya25",
       viewAll: "ดูทั้งหมด",
       readStory: "อ่านต่อ",
+      loadMore: "ดูเพิ่มเติม",
       minRead: "นาที",
       partnerBannerTitle: "เป็นเจ้าของร้านหรือธุรกิจในพัทยาใช่ไหม?",
       partnerBannerSub:
@@ -668,6 +672,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       featuredVenuesSub: "pattaya25編集部が選ぶパタヤのおすすめスポット",
       viewAll: "すべて見る",
       readStory: "記事を読む",
+      loadMore: "もっと見る",
       minRead: "分で読了",
       partnerBannerTitle: "パタヤでお店やツアーを運営されていますか？",
       partnerBannerSub:
@@ -831,6 +836,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       featuredVenuesSub: "pattaya25编辑精选的芭提雅推荐地点",
       viewAll: "查看全部",
       readStory: "阅读全文",
+      loadMore: "查看更多",
       minRead: "分钟阅读",
       partnerBannerTitle: "在芭提雅经营门店或项目？",
       partnerBannerSub:

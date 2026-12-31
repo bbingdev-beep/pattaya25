@@ -4,6 +4,7 @@ import { DICTIONARIES, isValidLocale, type Locale } from "@/lib/i18n";
 import { getPublishedArticles } from "@/lib/queries";
 import { buildAlternates } from "@/lib/seo";
 import { ArticleCard } from "@/components/ArticleCard";
+import { LoadMoreGrid } from "@/components/LoadMoreGrid";
 
 export const revalidate = 600;
 
@@ -46,11 +47,11 @@ export default async function MagazineListPage({
           {dict.filters.noResults}
         </div>
       ) : (
-        <div className="grid auto-rows-fr gap-6 sm:grid-cols-2">
+        <LoadMoreGrid label={dict.sections.loadMore}>
           {articles.map((article) => (
             <ArticleCard key={article.id} article={article} locale={loc} />
           ))}
-        </div>
+        </LoadMoreGrid>
       )}
     </div>
   );
